@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías Séneca para centros educativos</title>
+<style>
+:root{
+  --verde:#007a33; --verde-osc:#005c26; --verde-claro:#e8f3ec; --verde-medio:#cfe6d7;
+  --texto:#1f2a24; --gris:#5b6660; --linea:#d9e0dc; --fondo:#f5f7f6; --blanco:#fff;
+  --aviso:#fff7e0; --aviso-borde:#e0b100; --azul:#1b5e8c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6;font-size:16px}
+a{color:var(--verde)}
+a:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+img{max-width:100%;display:block}
+
+/* Barra superior */
+.topbar{background:var(--verde-osc);color:#fff;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 1.25rem;flex-wrap:wrap}
+.topbar span{opacity:.9}
+
+/* Cabecera */
+header.site{background:#fff;border-bottom:1px solid var(--linea)}
+.wrap{max-width:1240px;margin:0 auto}
+header.site .wrap{display:flex;align-items:center;gap:1.5rem;padding:1rem 1.25rem;flex-wrap:wrap}
+.logo-junta{height:74px;width:auto}
+.sep{width:1px;align-self:stretch;background:var(--linea)}
+.titulo-sitio{flex:1;min-width:220px}
+.titulo-sitio small{display:block;color:var(--gris);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.titulo-sitio strong{font-size:1.45rem;color:var(--verde-osc);font-weight:600}
+.logo-seneca{height:46px;width:auto}
+.buscador{display:flex;border:1px solid var(--linea);border-radius:4px;overflow:hidden}
+.buscador input{border:0;padding:.55rem .75rem;font:inherit;width:220px}
+.buscador button{border:0;background:var(--verde);color:#fff;padding:0 .9rem;cursor:pointer;font:inherit}
+
+/* Navegación */
+nav.principal{background:var(--verde);position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+nav.principal ul{list-style:none;margin:0 auto;padding:0 1.25rem;display:flex;flex-wrap:wrap;max-width:1240px}
+nav.principal a{display:block;color:#fff;text-decoration:none;padding:.85rem .72rem;font-size:.95rem;font-weight:500;border-bottom:4px solid transparent}
+nav.principal a:hover{background:rgba(255,255,255,.1)}
+nav.principal a[aria-current="page"]{background:var(--verde-osc);border-bottom-color:#fff}
+
+/* Migas */
+.migas{font-size:.85rem;color:var(--gris);padding:.9rem 1.25rem}
+.migas a{color:var(--gris)}
+
+/* Portada */
+.hero{background:linear-gradient(115deg,var(--verde-osc) 0%,var(--verde) 60%,#2e9a57 100%);color:#fff}
+.hero .wrap{padding:3rem 1.25rem 3.25rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.3rem;line-height:1.2;margin:0 0 .75rem;font-weight:600}
+.hero p{font-size:1.1rem;margin:0;opacity:.95;max-width:46ch}
+.hero .marco{background:#fff;border-radius:6px;padding:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;padding:2.25rem 1.25rem}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-top:5px solid var(--verde);border-radius:4px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.tarjeta:hover{box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-2px)}
+.tarjeta .img{height:170px;overflow:hidden;background:var(--verde-claro);border-bottom:1px solid var(--linea)}
+.tarjeta .img img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.tarjeta .cuerpo{padding:1.1rem 1.25rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tarjeta .etiqueta{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--verde);font-weight:700}
+.tarjeta h2{margin:0;font-size:1.2rem;color:var(--verde-osc)}
+.tarjeta p{margin:0;color:var(--gris);font-size:.95rem;flex:1}
+.boton{display:inline-block;background:var(--verde);color:#fff;text-decoration:none;padding:.55rem 1rem;border-radius:3px;font-weight:600;align-self:flex-start}
+.boton:hover{background:var(--verde-osc)}
+.bloque-info{background:#fff;border:1px solid var(--linea);margin:0 1.25rem 2.5rem;padding:1.5rem 1.75rem;border-radius:4px}
+.bloque-info h2{margin-top:0;color:var(--verde-osc);font-size:1.25rem}
+.accesos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.acceso{border-left:4px solid var(--verde);background:var(--verde-claro);padding:.8rem 1rem;font-size:.92rem}
+.acceso b{display:block;color:var(--verde-osc)}
+
+/* Guías */
+.guia{display:grid;grid-template-columns:270px 1fr;gap:2rem;padding:0 1.25rem 3rem}
+aside.indice{position:sticky;top:64px;align-self:start;background:#fff;border:1px solid var(--linea);border-radius:4px;max-height:calc(100vh - 84px);overflow:auto}
+aside.indice h2{margin:0;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;background:var(--verde-claro);color:var(--verde-osc);padding:.75rem 1rem;border-bottom:1px solid var(--linea)}
+aside.indice ol{list-style:none;margin:0;padding:.5rem 0}
+aside.indice li a{display:block;padding:.4rem 1rem;color:var(--texto);text-decoration:none;font-size:.92rem;border-left:3px solid transparent}
+aside.indice li a:hover,aside.indice li a.activo{background:var(--fondo);border-left-color:var(--verde);color:var(--verde-osc)}
+aside.indice li.sub a{padding-left:2rem;font-size:.87rem;color:var(--gris)}
+article{background:#fff;border:1px solid var(--linea);border-radius:4px;padding:2rem 2.5rem 2.5rem;min-width:0}
+.cabecera-guia{border-bottom:3px solid var(--verde);padding-bottom:1rem;margin-bottom:1.5rem}
+.cabecera-guia .tipo{color:var(--verde);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.cabecera-guia h1{margin:.25rem 0 .5rem;font-size:2rem;color:var(--verde-osc);line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem}
+.meta span{background:var(--fondo);border:1px solid var(--linea);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;color:var(--gris)}
+article h2{color:var(--verde-osc);font-size:1.45rem;margin:2.5rem 0 .75rem;padding-top:.5rem;scroll-margin-top:80px;display:flex;gap:.6rem;align-items:baseline}
+article h2 .num{background:var(--verde);color:#fff;font-size:.95rem;border-radius:3px;padding:.05rem .5rem;font-weight:600}
+article h3{color:var(--texto);font-size:1.15rem;margin:2rem 0 .5rem;scroll-margin-top:80px}
+article p{margin:.6rem 0}
+.ruta{display:inline-block;background:var(--verde-claro);border:1px solid var(--verde-medio);color:var(--verde-osc);font-weight:600;padding:.05rem .5rem;border-radius:3px;font-size:.92em}
+.btn-ui{font-weight:700;color:var(--azul)}
+.nota{background:var(--verde-claro);border-left:5px solid var(--verde);padding:.85rem 1.1rem;margin:1rem 0;border-radius:0 4px 4px 0}
+.nota.importante{background:var(--aviso);border-left-color:var(--aviso-borde)}
+.nota::before{content:"ℹ  Nota";display:block;font-weight:700;color:var(--verde-osc);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.nota.importante::before{content:"⚠  Importante";color:#8a6a00}
+figure{margin:1.25rem 0;border:1px solid var(--linea);border-radius:4px;overflow:hidden;background:#fafbfa}
+figure button{all:unset;cursor:zoom-in;display:block;width:100%}
+figure img{margin:0 auto;max-height:520px;width:auto;padding:.5rem}
+figure.peq img{max-height:240px}
+figcaption{font-size:.85rem;color:var(--gris);padding:.5rem .9rem;border-top:1px solid var(--linea);background:#fff}
+figcaption::before{content:"Imagen · ";color:var(--verde);font-weight:600}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.dos figure{margin:.5rem 0}
+ul.lista{padding-left:1.2rem}
+ul.lista li{margin:.35rem 0}
+ul.lista li::marker{color:var(--verde)}
+dl.campos{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:1rem 0}
+dl.campos dt{font-weight:700;color:var(--verde-osc)}
+dl.campos dd{margin:0}
+.pasos{counter-reset:p;list-style:none;padding:0;margin:1rem 0}
+.pasos li{counter-increment:p;position:relative;padding:.1rem 0 .9rem 2.8rem}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:2rem;height:2rem;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:grid;place-items:center}
+.pasos li:not(:last-child)::after{content:"";position:absolute;left:.95rem;top:2.1rem;bottom:.1rem;width:2px;background:var(--verde-medio)}
+/* Flujo de estados */
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0;padding:1rem;background:var(--fondo);border-radius:4px}
+.estado{border:2px solid var(--verde);background:#fff;color:var(--verde-osc);border-radius:4px;padding:.35rem .75rem;font-weight:600;font-size:.9rem}
+.estado.fin{background:var(--verde);color:#fff}
+.estado.no{border-color:#b3261e;color:#b3261e}
+.flecha{color:var(--gris);font-weight:700}
+.rama{display:grid;gap:.5rem}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.25rem 0}
+.cifra{border:1px solid var(--linea);border-top:4px solid var(--verde);padding:1rem;text-align:center;border-radius:4px}
+.cifra b{display:block;font-size:2.2rem;color:var(--verde);line-height:1.1}
+.cifra span{font-size:.9rem;color:var(--gris)}
+table.t{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem}
+table.t th{background:var(--verde);color:#fff;text-align:left;padding:.55rem .75rem}
+table.t td{border-bottom:1px solid var(--linea);padding:.55rem .75rem;vertical-align:top}
+table.t tr:nth-child(even) td{background:var(--fondo)}
+.arriba{position:fixed;right:1.25rem;bottom:1.25rem;background:var(--verde);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.arriba.ver{opacity:1;pointer-events:auto}
+mark{background:#ffe680;padding:0 .1em}
+.sin-res{display:none;padding:1rem;background:var(--aviso);border-left:5px solid var(--aviso-borde);margin:1rem 1.25rem}
+
+/* Visor */
+.visor{position:fixed;inset:0;background:rgba(10,20,14,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:2rem;flex-direction:column;gap:.75rem}
+.visor.abierto{display:flex}
+.visor img{max-width:95vw;max-height:82vh;background:#fff;border-radius:4px}
+.visor p{color:#fff;margin:0;text-align:center}
+.visor button{position:absolute;top:1rem;right:1rem;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+.visor .nav{top:50%;transform:translateY(-50%)}
+.visor .prev{left:1rem;right:auto}
+.visor .next{right:1rem}
+
+/* Pie */
+footer{background:#1d2b23;color:#cfd8d2;font-size:.9rem}
+footer .wrap{padding:2rem 1.25rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .5rem}
+footer a{color:#cfe6d7}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:.25rem 0}
+.pie-final{background:#141f19;text-align:center;padding:.8rem;font-size:.8rem;color:#9fb0a6}
+
+.vista{display:none}
+.vista.activa{display:block}
+
+@media (max-width:900px){
+  .hero .wrap,.tarjetas,.accesos,footer .wrap,.guia,.dos,.cifras{grid-template-columns:1fr}
+  aside.indice{position:static;max-height:none}
+  article{padding:1.25rem}
+  .sep,.logo-seneca{display:none}
+  .buscador input{width:150px}
+}
+@media print{
+  nav.principal,.topbar,aside.indice,.arriba,.buscador,footer{display:none}
+  .vista{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>Junta de Andalucía · Consejería de Desarrollo Educativo y Formación Profesional</span>
+  <span>Sistema de Información Séneca · Manuales de usuario</span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a href="#inicio" aria-label="Ir a la portada"><img class="logo-junta" src="img/logo-junta.png" alt="Junta de Andalucía. Consejería de Desarrollo Educativo y Formación Profesional"></a>
+  <div class="sep"></div>
+  <div class="titulo-sitio">
+    <small>Centros educativos</small>
+    <strong>Guías de uso de Séneca</strong>
+  </div>
+  <img class="logo-seneca" src="img/logo-seneca.png" alt="Séneca">
+  <form class="buscador" role="search" onsubmit="return buscar(event)">
+    <input id="q" type="search" placeholder="Buscar en las guías…" aria-label="Buscar en las guías">
+    <button type="submit" aria-label="Buscar">🔍</button>
+  </form>
+</div></header>
+
+<nav class="principal" aria-label="Navegación principal"><ul>
+  <li><a href="#inicio" data-v="inicio">Inicio</a></li>
+  <li><a href="#permisos" data-v="permisos">Permisos</a></li>
+  <li><a href="#refuerzo" data-v="refuerzo">Refuerzo</a></li>
+  <li><a href="#absentismo" data-v="absentismo">Absentismo</a></li>
+  <li><a href="#innovacion" data-v="innovacion">Innovación</a></li>
+  <li><a href="#materiales" data-v="materiales">Materiales</a></li>
+  <li><a href="#moodle" data-v="moodle">Moodle</a></li>
+  <li><a href="#idea-pasen" data-v="idea-pasen">IdEA Pasen</a></li>
+  <li><a href="#idea-seneca" data-v="idea-seneca">IdEA Séneca</a></li>
+</ul></nav>
+
+<div class="wrap"><div class="migas" id="migas"></div></div>
+<div class="wrap"><div class="sin-res" id="sinres">No se han encontrado resultados para tu búsqueda en esta guía.</div></div>
+
+<main>
+<!-- ============================ INICIO ============================ -->
+<section class="vista" id="v-inicio">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Guías de procedimientos en Séneca para centros docentes</h1>
+      <p>Información práctica, paso a paso y con capturas de pantalla, para que dirección y profesorado gestionen permisos, programas de refuerzo, absentismo escolar y solicitudes de proyectos, Moodle Centros y credenciales IdEA.</p>
+    </div>
+    <div class="marco"><img src="img/logo-seneca.png" alt="Logotipo de Séneca"></div>
+  </div></div>
+
+  <div class="wrap">
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <div class="img"><img src="img/permisos/006-005.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Personal · Ausencias</span>
+          <h2>Solicitud de permisos y licencias (Anexo I)</h2>
+          <p>Cómo presentar, firmar y tramitar solicitudes de permisos, licencias, reducciones de jornada y vacaciones del personal docente.</p>
+          <a class="boton" href="#permisos">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/refuerzo/010-027.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Alumnado · Orientación</span>
+          <h2>Programas de Refuerzo del Aprendizaje</h2>
+          <p>Creación, cumplimentación, bloqueo, seguimiento y documento del programa de refuerzo por parte de la tutoría y el profesorado.</p>
+          <a class="boton" href="#refuerzo">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/absentismo/005-017.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Alumnado · Asistencia</span>
+          <h2>Seguimiento del absentismo escolar</h2>
+          <p>Selección mensual del alumnado absentista, registro de medidas, derivaciones, resolución del caso y generación de documentos.</p>
+          <a class="boton" href="#absentismo">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/proyectos/005-013.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Centro · Proyectos educativos</span>
+          <h2>Proyectos de Innovación Educativa</h2>
+          <p>Solicitud en seis pasos: datos del proyecto, participantes, generación del documento y firma adjuntando el proyecto comprimido.</p>
+          <a class="boton" href="#innovacion">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/proyectos/008-027.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Centro · Proyectos educativos</span>
+          <h2>Proyectos de Elaboración de Materiales</h2>
+          <p>Tramitación de proyectos de elaboración de materiales y recursos didácticos (Orden de 14 de enero de 2009).</p>
+          <a class="boton" href="#materiales">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/moodle/004-017.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Plataforma educativa · Alumnado</span>
+          <h2>Moodle Centros para el alumnado</h2>
+          <p>Acceso, partes de la pantalla, perfil, foro Avisos, videoconferencias, cuestionarios, tareas y correo interno.</p>
+          <a class="boton" href="#moodle">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/idea-pasen/006-016.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Credenciales · Familias</span>
+          <h2>Credenciales IdEA en Pasen/iPasen</h2>
+          <p>Recuperar la contraseña, autologin, acceso con certificado digital y alta del alumnado en Moodle desde iPasen.</p>
+          <a class="boton" href="#idea-pasen">Ver guía</a>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <div class="img"><img src="img/idea-seneca/007-018.png" alt=""></div>
+        <div class="cuerpo">
+          <span class="etiqueta">Credenciales · Dirección</span>
+          <h2>Credenciales IdEA desde Séneca</h2>
+          <p>Activar usuarios, regenerar contraseñas del alumnado y obtener el fichero de credenciales.</p>
+          <a class="boton" href="#idea-seneca">Ver guía</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque-info">
+      <h2>Accesos rápidos en Séneca</h2>
+      <div class="accesos">
+        <div class="acceso"><b>Permisos y licencias</b>Personal / Ausencias / Solicitud de Permisos y Licencias (Anexo I)</div>
+        <div class="acceso"><b>Refuerzo del aprendizaje</b>Alumnado / Gestión de la orientación / Organización de la respuesta educativa / Programa de atención a la Diversidad</div>
+        <div class="acceso"><b>Absentismo escolar</b>Alumnado / Alumnado / Seguimiento del Absentismo Escolar</div>
+        <div class="acceso"><b>Innovación y materiales</b>Centro / Proyectos educativos (perfil Profesorado)</div>
+        <div class="acceso"><b>Moodle Centros</b>educacionadistancia.juntadeandalucia.es/centros</div>
+        <div class="acceso"><b>Credenciales IdEA (Dirección)</b>Utilidades / Panel de control Pasen / Gestión de Usuarios Pasen / Alumnado</div>
+        <div class="acceso"><b>Documentos generados</b>Utilidades / Documentos Solicitados (o botón permanente de la cabecera)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PERMISOS ============================ -->
+<section class="vista" id="v-permisos">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol>
+    <li><a href="#p1">1. Introducción y acceso</a></li>
+    <li><a href="#p2">2. Trabajando con el módulo</a></li>
+    <li><a href="#p3">3. Registrar solicitud</a></li>
+    <li><a href="#p4">4. Presentación de la solicitud</a></li>
+    <li><a href="#p5">5. Tramitación de la solicitud</a></li>
+    <li class="sub"><a href="#p51">5.1 Desde «Pendiente de aprobación»</a></li>
+    <li class="sub"><a href="#p52">5.2 Desde «Pendiente de trámite»</a></li>
+    <li class="sub"><a href="#p53">5.3 Rechazo de solicitudes</a></li>
+  </ol></aside>
+
+  <article>
+    <div class="cabecera-guia">
+      <span class="tipo">Manual de usuario</span>
+      <h1>Solicitud de licencias y permisos</h1>
+      <div class="meta"><span>Versión 1 · Diciembre 2023</span><span>Perfiles: Dirección y Profesorado</span><span>Anexo I</span></div>
+    </div>
+
+    <h2 id="p1"><span class="num">1</span> Introducción y acceso al módulo</h2>
+    <p>Este manual recoge la funcionalidad disponible en la aplicación Séneca para la presentación, gestión y tramitación del <strong>Anexo I</strong> de solicitud de permisos, licencias, reducciones de jornada y vacaciones del personal docente del ámbito de gestión de la Consejería de Desarrollo Educativo y Formación Profesional.</p>
+    <p>La cumplimentación y presentación del Anexo I en la aplicación corresponde al <strong>propio docente</strong>, accediendo al sistema con sus credenciales. Además, se describen las opciones del equipo directivo para gestionar y tramitar las solicitudes del profesorado de su centro y las suyas propias.</p>
+    <div class="nota">El manual está orientado a los perfiles de ámbito Centro (Dirección y Profesorado), partiendo de la cumplimentación de la solicitud por parte del docente.</div>
+    <p>Ruta: <span class="ruta">Personal / Ausencias / Solicitud de Permisos y Licencias (Anexo I)</span></p>
+
+    <h2 id="p2"><span class="num">2</span> Trabajando con el módulo</h2>
+    <p>En la pantalla <strong>Relación de solicitudes de licencias</strong> se pueden consultar las solicitudes y realizar las gestiones según el perfil de acceso.</p>
+    <div class="nota">Desde el perfil <strong>Dirección</strong> se consultan y gestionan las solicitudes de todo el personal docente del centro (incluidas las propias). Desde el perfil <strong>Profesorado</strong> solo se consultan y presentan las propias.</div>
+    <p>Las tablas muestran la fecha de solicitud, el centro, el motivo, las fechas de inicio y fin, el estado, si se ha generado documento de entrada y/o salida en el registro electrónico del centro o ventanilla electrónica, y si hay documentos adjuntos. El perfil Dirección dispone además de la columna <em>Nombre</em> con la identidad del docente.</p>
+    <div class="nota">El campo <em>Estado</em>, al principio de la pantalla, agiliza y concreta la búsqueda.</div>
+    <figure><button data-z><img src="img/permisos/004-002.png" alt="Listado de solicitudes de licencias en el perfil Profesorado"></button><figcaption>Relación de solicitudes de licencias – Perfil Profesorado</figcaption></figure>
+    <figure><button data-z><img src="img/permisos/005-003.png" alt="Listado de solicitudes de licencias en el perfil Dirección con columna Nombre"></button><figcaption>Relación de solicitudes de licencias – Perfil Dirección</figcaption></figure>
+    <div class="nota">Las opciones emergentes disponibles dependen del estado de la solicitud y de los permisos de gestión del perfil.</div>
+
+    <h2 id="p3"><span class="num">3</span> Registrar solicitud de licencia</h2>
+    <ol class="pasos">
+      <li>Pulsar el botón <span class="btn-ui">Nueva solicitud</span>, en la parte superior derecha de la botonera. <em>Si se accede como Dirección, se registra la solicitud propia.</em></li>
+      <li>Se abre el formulario <strong>Datos de la solicitud</strong>. El campo <em>Empleado/a</em> aparece ya completado con la identidad del usuario.</li>
+      <li>Rellenar el <em>Motivo de la solicitud</em>, los <em>Periodos de permiso</em>, adjuntar la documentación y, si es necesario, las <em>Observaciones</em>.</li>
+      <li>Pulsar <span class="btn-ui">Aceptar</span>. La solicitud queda registrada con estado <span class="estado">Borrador</span>.</li>
+      <li>Para presentarla, pulsar el emergente <span class="btn-ui">Solicitar</span>. Los emergentes <em>Detalle</em> y <em>Borrar</em> permiten consultarla o eliminarla.</li>
+    </ol>
+    <div class="dos">
+      <figure><button data-z><img src="img/permisos/006-004.png" alt="Desplegable de estados y botón Nueva solicitud"></button><figcaption>Relación de solicitudes de licencias – botón Nueva solicitud</figcaption></figure>
+      <figure><button data-z><img src="img/permisos/006-005.png" alt="Formulario Datos de la solicitud"></button><figcaption>Datos de la solicitud</figcaption></figure>
+    </div>
+    <figure><button data-z><img src="img/permisos/007-006.png" alt="Solicitud en borrador con menú emergente Detalle, Borrar y Solicitar"></button><figcaption>Relación de solicitudes de licencias – Perfil Profesorado (emergente Solicitar)</figcaption></figure>
+    <p>Los miembros del equipo directivo también deben pulsar <span class="btn-ui">Solicitar</span> cuando registran sus propias solicitudes.</p>
+    <figure><button data-z><img src="img/permisos/007-007.png" alt="Relación de solicitudes en perfil Dirección con emergente Solicitar"></button><figcaption>Relación de solicitudes de licencias – Perfil Dirección</figcaption></figure>
+
+    <h2 id="p4"><span class="num">4</span> Presentación de solicitud de licencia</h2>
+    <p>El procedimiento es el mismo para los perfiles Dirección y Profesorado. Al pulsar <span class="btn-ui">Solicitar</span>, el sistema pide confirmar la generación del documento, informa del inicio de la generación y avisa cuando concluye, permitiendo obtenerlo desde el propio aviso.</p>
+    <div class="dos">
+      <figure class="peq"><button data-z><img src="img/permisos/008-008.png" alt="Aviso: Va a generar un documento de solicitud de licencia (Anexo I)"></button><figcaption>Aviso de confirmación y generación del documento</figcaption></figure>
+      <figure class="peq"><button data-z><img src="img/permisos/008-009.png" alt="Aviso: el documento se está generando"></button><figcaption>Aviso de documento en generación</figcaption></figure>
+    </div>
+    <figure class="peq"><button data-z><img src="img/permisos/008-010.png" alt="Aviso: Generación de documento terminada"></button><figcaption>Aviso de generación de documento</figcaption></figure>
+    <div class="nota">También se accede al documento desde <span class="ruta">Utilidades / Documentos Solicitados</span> o con el botón permanente <em>Documentos Solicitados</em>.</div>
+    <h3>Firma del documento</h3>
+    <p>Para finalizar la presentación se requiere la <strong>firma digital</strong> del documento generado.</p>
+    <div class="nota">Se puede firmar desde la relación de documentos solicitados con las opciones <em>Firmar con tarjeta del docente</em> o <em>Firmar con certificado digital</em>, o desde la bandeja de firma tras usar <em>Enviar a bandeja de firma</em>. Este proceso se aplica a todos los documentos que requieren firma digital.</div>
+    <p>Una vez firmada, la solicitud cambia de estado según el motivo:</p>
+    <div class="flujo">
+      <span class="estado">Borrador</span><span class="flecha">→</span>
+      <div class="rama">
+        <span class="estado">Pendiente de aprobación</span>
+        <span class="estado">Pen. Trámite</span>
+      </div>
+    </div>
+    <ul class="lista">
+      <li><strong>Pendiente de aprobación</strong>: cuando corresponde resolver a la persona titular de la Dirección del centro.</li>
+      <li><strong>Pen. Trámite</strong>: cuando corresponde resolver a otro órgano competente.</li>
+    </ul>
+    <p>En ambos casos se genera un apunte en el <strong>Libro de entrada</strong> del Registro electrónico del centro (sección Comunicaciones). En la relación aparece un «Sí» en la columna <em>Documento entrada</em> y el documento firmado queda en el <em>Detalle</em> de la solicitud.</p>
+    <figure><button data-z><img src="img/permisos/009-011.png" alt="Solicitud en estado Pen. Trámite con Documento entrada Sí"></button><figcaption>Relación de solicitudes de licencias – Perfil Profesorado</figcaption></figure>
+    <figure><button data-z><img src="img/permisos/009-012.png" alt="Datos de la solicitud con documento de entrada en el registro del centro"></button><figcaption>Datos de la solicitud – Ejemplo de documento de entrada en el Registro del Centro</figcaption></figure>
+    <div class="nota">El documento firmado pasa también a la opción <em>firmados</em> de la <strong>Bandeja de firmas</strong> (menú Utilidades).</div>
+
+    <h2 id="p5"><span class="num">5</span> Tramitación de solicitud</h2>
+    <p>Con las solicitudes en estado <em>Pendiente de aprobación</em> o <em>Pen. Trámite</em>, corresponde a la dirección del centro (o al miembro del equipo directivo en quien delegue) continuar la gestión.</p>
+
+    <h3 id="p51">5.1 Tramitación desde el estado «Pendiente de aprobación»</h3>
+    <p>Solo el perfil Dirección gestiona estas solicitudes, tanto propias como del personal docente del centro. Para validar se pulsa <span class="btn-ui">Aceptar</span>; para no autorizar, <span class="btn-ui">Rechazar</span>.</p>
+    <figure><button data-z><img src="img/permisos/010-013.png" alt="Menú emergente con opciones Aceptar y Rechazar en una solicitud pendiente de aprobación"></button><figcaption>Relación de solicitudes de licencias – Perfil Dirección</figcaption></figure>
+    <p>Al aceptar, se confirma la generación del <strong>documento de resolución</strong>, que debe firmarse digitalmente.</p>
+    <div class="nota importante">Aunque todo el equipo directivo tiene acceso a estas opciones, es la persona titular de la <strong>dirección del centro</strong> o de la <strong>Delegación Territorial</strong> quien debe firmar las resoluciones de un permiso o licencia.</div>
+    <div class="flujo"><span class="estado">Pendiente de aprobación</span><span class="flecha">→ firma →</span><span class="estado fin">Aprobada</span></div>
+    <p>La aprobación conlleva además:</p>
+    <ul class="lista">
+      <li>Un apunte en el <strong>Libro de salida</strong> del Registro electrónico y un «Sí» en <em>Documento salida</em>; el documento de resolución firmado se consulta en <em>Detalle</em>.</li>
+      <li>El <strong>registro automático</strong> de los días y motivo de ausencia en el módulo <em>Ausencias</em> (modificable desde el perfil Dirección).</li>
+    </ul>
+
+    <h3 id="p52">5.2 Tramitación desde el estado «Pendiente de trámite»</h3>
+    <p>Si la resolución corresponde a un órgano distinto de la dirección del centro, desde el perfil Dirección se da traslado mediante el emergente <span class="btn-ui">Tramitar</span>.</p>
+    <figure><button data-z><img src="img/permisos/011-014.png" alt="Menú emergente con opción Tramitar sobre solicitud Pen. Trámite"></button><figcaption>Relación de solicitudes de licencias – Perfil Dirección</figcaption></figure>
+    <p>En la pantalla <strong>Tramitación de la solicitud</strong>, al pulsar Aceptar se envía al órgano competente.</p>
+    <div class="nota importante">Desmarcar la casilla <em>Generar la ausencia automáticamente</em> (marcada por defecto) antes de aceptar si no se quiere que el sistema registre la ausencia de forma automática.</div>
+    <figure><button data-z><img src="img/permisos/011-015.png" alt="Pantalla Tramitación de la solicitud con casilla Generar la ausencia automáticamente"></button><figcaption>Tramitación de la solicitud</figcaption></figure>
+    <div class="flujo"><span class="estado">Pen. Trámite</span><span class="flecha">→ sin firma →</span><span class="estado fin">Env. Ven. Electrónica</span></div>
+    <p>Se genera una entrada en la <strong>Ventanilla electrónica</strong> del centro con estado <em>Pendiente de recepción</em> (menú Comunicación). La gestión posterior sigue su curso a través de la ventanilla electrónica.</p>
+
+    <h3 id="p53">5.3 Rechazo de solicitudes</h3>
+    <p>Las solicitudes en <em>Pendiente de aprobación</em> y <em>Pen. Trámite</em> pueden rechazarse desde el perfil Dirección, incluso si su resolución corresponde a otro órgano. Se pulsa <span class="btn-ui">Rechazar</span> y se completa la justificación del rechazo.</p>
+    <figure><button data-z><img src="img/permisos/012-016.png" alt="Pantalla de tramitación con campo de justificación de rechazo"></button><figcaption>Tramitación de la solicitud – justificación de rechazo</figcaption></figure>
+    <div class="dos">
+      <figure class="peq"><button data-z><img src="img/permisos/012-017.png" alt="Aviso: Va a generar un documento de rechazo de solicitud"></button><figcaption>Aviso de confirmación del documento de rechazo</figcaption></figure>
+      <figure class="peq"><button data-z><img src="img/permisos/012-018.png" alt="Aviso: el documento de rechazo se está generando"></button><figcaption>Aviso de generación del documento de rechazo</figcaption></figure>
+    </div>
+    <p>El documento de resolución de rechazo requiere la firma digital de la persona titular de la dirección.</p>
+    <div class="flujo"><span class="estado">Pendiente de aprobación</span><span class="flecha">→ firma →</span><span class="estado no">Rechazada</span></div>
+    <p>Se genera un apunte en el Libro de salida, aparece «Sí» en <em>Documento salida</em> y el documento firmado puede consultarse en el detalle de la solicitud junto con la justificación.</p>
+  </article>
+</div>
+</section>
+
+<!-- ============================ REFUERZO ============================ -->
+<section class="vista" id="v-refuerzo">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol>
+    <li><a href="#r1">1. Introducción</a></li>
+    <li><a href="#r2">2. Programas de Refuerzo</a></li>
+    <li class="sub"><a href="#r21">2.1 Crear un programa</a></li>
+    <li class="sub"><a href="#r22">2.2 Apartados del programa</a></li>
+    <li class="sub"><a href="#r23">2.3 Seguimiento</a></li>
+    <li class="sub"><a href="#r24">2.4 Solicitar el documento</a></li>
+    <li class="sub"><a href="#r25">2.5 Contenido del documento</a></li>
+  </ol></aside>
+
+  <article>
+    <div class="cabecera-guia">
+      <span class="tipo">Manual de usuario</span>
+      <h1>Programas de Refuerzo del Aprendizaje</h1>
+      <div class="meta"><span>Versión 1 · Enero 2024</span><span>Perfil: Profesorado</span><span>Desde el curso 2023-2024</span></div>
+    </div>
+
+    <h2 id="r1"><span class="num">1</span> Introducción</h2>
+    <p>A partir del curso académico <strong>2023-2024</strong> Séneca permite a los docentes cumplimentar los documentos del Programa de Refuerzo del Aprendizaje, que integra los anteriores <em>Programas de refuerzo ANEAE Ed. Básica</em> y <em>Programas de refuerzo ANEAE Bachillerato</em>.</p>
+    <p>Ruta: <span class="ruta">Alumnado / Gestión de la orientación / Organización de la respuesta educativa / Programa de atención a la Diversidad</span></p>
+    <figure class="peq"><button data-z><img src="img/refuerzo/003-006.png" alt="Menú de Séneca con la opción Programas de Refuerzo del Aprendizaje"></button><figcaption>Menú Programa de Refuerzo del Aprendizaje</figcaption></figure>
+    <p>El programa lo registra el <strong>tutor o tutora</strong> de la unidad y lo cumplimentan después los profesionales implicados en las materias a reforzar.</p>
+    <div class="nota">El equipo directivo puede consultar los programas de todo el alumnado del centro.</div>
+
+    <h2 id="r2"><span class="num">2</span> Programas de Refuerzo del Aprendizaje</h2>
+    <p>Al acceder se muestra la relación de programas del alumnado al que el docente imparte clase (sea o no su tutor/a), con la siguiente información:</p>
+    <table class="t">
+      <tr><th>Columna</th><th>Descripción</th></tr>
+      <tr><td>Alumno/a</td><td>Identificación, curso actual, unidad y NIE.</td></tr>
+      <tr><td>Año académico de creación</td><td>Año en que se creó. Permite consultar el histórico de medidas de cursos anteriores.</td></tr>
+      <tr><td>Curso de creación</td><td>Curso del alumno/a cuando se creó el programa.</td></tr>
+      <tr><td>Tipo de documento</td><td>Tipo de programa creado.</td></tr>
+      <tr><td>Situación del alumno/a</td><td>Circunstancia para la que se crea el programa.</td></tr>
+      <tr><td>Áreas/Materias/Ámbitos</td><td>Lista de áreas, materias o ámbitos implicados.</td></tr>
+      <tr><td>Estado</td><td>Abierto / Vacío / Bloqueado.</td></tr>
+      <tr><td>Fecha inicio / fin de vigencia</td><td>Periodo de aplicación del programa.</td></tr>
+      <tr><td>Completo</td><td>Indica si falta algún apartado por cumplimentar.</td></tr>
+    </table>
+    <figure><button data-z><img src="img/refuerzo/005-011.png" alt="Pantalla Programas de Refuerzo del Aprendizaje con filtros y listado"></button><figcaption>Programas de Refuerzo del Aprendizaje</figcaption></figure>
+    <div class="nota">El formulario superior permite afinar la búsqueda de programas.</div>
+
+    <h3 id="r21">2.1 Crear un Programa de Refuerzo del Aprendizaje</h3>
+    <ol class="pasos">
+      <li>Pulsar el icono <span class="btn-ui">Nuevo</span> de la botonera superior derecha (solo habilitado si el docente es tutor/a de alguna unidad).</li>
+      <li>En <strong>Selección de alumnado para refuerzo de aprendizaje</strong>, buscar al alumnado con los desplegables. <em>Curso</em> y <em>unidad</em> corresponden a la tutoría.</li>
+      <li>Escoger el emergente <span class="btn-ui">Seleccionar</span> sobre el alumno o alumna.</li>
+      <li>En <strong>Datos del Programa de Refuerzo del Aprendizaje</strong>, indicar las fechas de inicio y fin de vigencia y seleccionar las áreas/materias/ámbitos con las flechas.</li>
+      <li>Pulsar <span class="btn-ui">Aceptar</span>. El programa aparece en el listado con estado <em>vacío</em>.</li>
+    </ol>
+    <div class="nota importante">Corresponde al tutor/a de la unidad la potestad de registrar los Programas de Refuerzo del Aprendizaje del alumnado de su tutoría.</div>
+    <div class="dos">
+      <figure><button data-z><img src="img/refuerzo/006-014.png" alt="Botón Nuevo en la pantalla principal"></button><figcaption>Botón «Nuevo» en la pantalla principal</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/006-015.png" alt="Pantalla de selección de alumnado vacía"></button><figcaption>Selección de alumnado para refuerzo de aprendizaje</figcaption></figure>
+    </div>
+    <div class="nota">El campo <em>Situación del alumno/a</em> indica para qué situación se crea el programa. La situación <em>Alumnado que presenta NEAE</em> solo muestra al alumnado con informe de evaluación psicopedagógica; las demás muestran a todo el alumnado de la unidad que no tenga ya un programa de esa situación. En Educación Infantil solo existe la situación <em>Alumnado que presenta dificultades en el aprendizaje a juicio del tutor/a, equipo de orientación educativa y/o equipo docente</em>. La <em>Etapa educativa</em> se actualiza automáticamente al elegir el curso.</div>
+    <figure><button data-z><img src="img/refuerzo/007-018.png" alt="Listado de alumnado con emergente Seleccionar"></button><figcaption>Selección de alumnado para refuerzo de aprendizaje</figcaption></figure>
+    <div class="nota">Si la situación es <em>Alumnado que no supera algunas áreas del curso anterior</em>, aparecen las áreas pendientes.</div>
+    <figure><button data-z><img src="img/refuerzo/008-021.png" alt="Formulario Datos del Programa de Refuerzo con selección de materias"></button><figcaption>Datos del Programa de Refuerzo del Aprendizaje</figcaption></figure>
+    <figure><button data-z><img src="img/refuerzo/008-022.png" alt="Listado de programas con menú emergente de opciones"></button><figcaption>Programa de refuerzo del aprendizaje – opciones emergentes</figcaption></figure>
+    <p>Opciones emergentes disponibles sobre la relación de programas:</p>
+    <dl class="campos">
+      <dt>Detalle</dt><dd>Consultar la pantalla de creación; en estado vacío/abierto permite cambiar fechas y materias.</dd>
+      <dt>Apartados</dt><dd>Acceder a los apartados del programa.</dd>
+      <dt>Bloquear</dt><dd>Bloquear el programa tras cumplimentar todos los apartados.</dd>
+      <dt>Desbloquear</dt><dd>Desbloquear un programa vigente y bloqueado.</dd>
+      <dt>Crear revisión</dt><dd>Modificar un programa bloqueado y vigente (p. ej., por la evolución trimestral). Finaliza la vigencia del anterior y requiere volver a bloquear.</dd>
+      <dt>Seguimiento</dt><dd>Seguimiento de programas vigentes bloqueados; en los históricos, solo consulta.</dd>
+      <dt>Borrar</dt><dd>Borrar el programa en estado Vacío y/o Abierto.</dd>
+      <dt>Nuevo programa</dt><dd>En programas bloqueados con vigencia finalizada, crea el del próximo curso partiendo del anterior.</dd>
+    </dl>
+
+    <h3 id="r22">2.2 Apartados del Programa de Refuerzo del Aprendizaje</h3>
+    <p>Con el emergente <span class="btn-ui">Apartados</span> se accede a la documentación a cumplimentar; la columna <em>Completo</em> indica su estado. Para cumplimentar cada uno se usa el emergente <span class="btn-ui">Detalle</span>; con <span class="btn-ui">Limpiar</span> se borra lo editado.</p>
+    <div class="nota">Los apartados obligatorios para poder bloquear el documento están señalados con un asterisco (*).</div>
+    <figure><button data-z><img src="img/refuerzo/010-027.png" alt="Pantalla Apartados del documento"></button><figcaption>Apartados del documento</figcaption></figure>
+    <ul class="lista">
+      <li><strong>Datos del alumno o alumna</strong>: identidad del alumnado, tutores legales y etapa. Solo hay que aceptar la pantalla.</li>
+      <li><strong>Profesionales implicados</strong>: profesional responsable de cada materia a reforzar. Para elegir a otro docente, usar la opción <em>Ver todo el personal docente</em>.</li>
+      <li><strong>Propuesta Curricular (Materia)</strong>: solo el profesional implicado en la materia puede aceptarla. Incluye <em>Elementos curriculares a reforzar</em> y <em>Propuestas de otros aspectos a trabajar</em>.</li>
+      <li><strong>Información y colaboración de la familia o representantes legales</strong>: constancia de la comunicación del programa a la familia.</li>
+      <li><strong>Documentos adjuntos</strong> (no obligatorio): documentación anexa al programa.</li>
+    </ul>
+    <figure><button data-z><img src="img/refuerzo/011-030.png" alt="Pantalla Propuesta Curricular de la materia"></button><figcaption>Propuesta curricular de la materia</figcaption></figure>
+    <p>Para añadir competencias específicas, criterios de evaluación y saberes básicos se usa el botón <span class="btn-ui">Añadir elementos a reforzar</span>. Tras aceptar, la información aparece en las tablas <em>Competencias específicas</em> y <em>Concreción curricular</em>.</p>
+    <figure><button data-z><img src="img/refuerzo/012-033.png" alt="Pantalla Elementos curriculares a reforzar"></button><figcaption>Propuesta curricular de la materia – elementos a reforzar</figcaption></figure>
+    <figure><button data-z><img src="img/refuerzo/012-034.png" alt="Propuesta curricular con competencias y concreción curricular completadas"></button><figcaption>Propuesta curricular de la materia completa</figcaption></figure>
+    <div class="nota">Para que la propuesta curricular esté <em>Completa</em> deben rellenarse todos los campos. En el curso 2023-2024 se puede cumplimentar seleccionando criterios o con texto libre de forma complementaria.</div>
+    <h3>Bloqueo del programa</h3>
+    <p>Con todos los apartados obligatorios cumplimentados se pulsa <span class="btn-ui">Bloquear</span> y se confirma el cierre en la pantalla <strong>Cierre del programa de refuerzo del aprendizaje</strong>.</p>
+    <figure><button data-z><img src="img/refuerzo/013-037.png" alt="Pantalla Cierre del programa de refuerzo del aprendizaje"></button><figcaption>Cierre del programa de refuerzo del aprendizaje</figcaption></figure>
+    <div class="flujo"><span class="estado">Vacío</span><span class="flecha">→</span><span class="estado">Abierto</span><span class="flecha">→ Bloquear →</span><span class="estado fin">Bloqueado</span></div>
+    <div class="nota">El emergente <em>Desbloquear</em>, en programas vigentes bloqueados, permite volver a editar los apartados.</div>
+
+    <h3 id="r23">2.3 Seguimiento del Programa de Refuerzo del Aprendizaje</h3>
+    <p>Con el emergente <span class="btn-ui">Seguimiento</span> (programas vigentes y bloqueados) se accede a <strong>Seguimiento y valoración de los procesos realizados</strong>. Se indica la fecha (por defecto, la del día), la descripción del acuerdo adoptado y la documentación que se estime conveniente, y se pulsa Aceptar.</p>
+    <figure><button data-z><img src="img/refuerzo/014-041.png" alt="Formulario de seguimiento y valoración"></button><figcaption>Seguimiento y valoración de los procesos realizados</figcaption></figure>
+    <p>En la parte inferior se listan los acuerdos, con los emergentes <em>Descargar archivos</em> y <em>Eliminar</em>.</p>
+    <figure><button data-z><img src="img/refuerzo/015-044.png" alt="Listado de acuerdos de seguimiento con menú emergente"></button><figcaption>Seguimiento y valoración – listado de acuerdos</figcaption></figure>
+
+    <h3 id="r24">2.4 Solicitar el documento Programas de Refuerzo del Aprendizaje</h3>
+    <ol class="pasos">
+      <li>Entrar en <span class="btn-ui">Documentos que se pueden Pedir</span> (cabecera) o en <span class="ruta">Utilidades / Documentos</span>.</li>
+      <li>Seleccionar <em>Programas de refuerzo del aprendizaje</em> en la ruta <span class="ruta">Alumnado / Gestión de la orientación / Organización de la respuesta educativa / Programas de atención a la diversidad</span>.</li>
+      <li>En la pantalla de parámetros, localizar al alumnado y pulsar <span class="btn-ui">Aceptar</span>, confirmando el mensaje.</li>
+      <li>Abrir el documento desde el aviso o desde <span class="ruta">Utilidades / Documentos Solicitados</span>.</li>
+    </ol>
+    <figure><button data-z><img src="img/refuerzo/015-045.png" alt="Árbol de documentos con Programas de refuerzo del aprendizaje"></button><figcaption>Pantalla para solicitar el documento</figcaption></figure>
+    <figure><button data-z><img src="img/refuerzo/016-048.png" alt="Parámetros del documento de programa de refuerzo"></button><figcaption>Documento de programa de refuerzo del aprendizaje – parámetros</figcaption></figure>
+    <div class="dos">
+      <figure class="peq"><button data-z><img src="img/refuerzo/016-049.png" alt="Aviso: el documento se está generando"></button><figcaption>Aviso de confirmación de generación</figcaption></figure>
+      <figure class="peq"><button data-z><img src="img/refuerzo/016-050.png" alt="Aviso: generación de documento finalizada"></button><figcaption>Aviso de finalización de generación</figcaption></figure>
+    </div>
+    <div class="nota">Se puede seguir trabajando mientras se genera; la generación continúa aunque se cierre la sesión y el documento queda disponible en la siguiente conexión. El botón <em>Refrescar</em> actualiza el progreso.</div>
+    <div class="dos">
+      <figure><button data-z><img src="img/refuerzo/017-053.png" alt="Documentos solicitados con menú emergente"></button><figcaption>Documentos solicitados</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/017-054.png" alt="Documentos solicitados: Ver, Descargar, Borrar"></button><figcaption>Documentos solicitados – Ver, Descargar y Borrar</figcaption></figure>
+    </div>
+
+    <h3 id="r25">2.5 Documento Programas de Refuerzo del Aprendizaje</h3>
+    <p>El documento se divide en los siguientes apartados:</p>
+    <div class="dos">
+      <figure><button data-z><img src="img/refuerzo/017-055.png" alt="Bloque Datos del alumno o alumna"></button><figcaption>Datos del alumno o alumna</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/018-058.png" alt="Bloque Datos del profesorado implicado"></button><figcaption>Datos del profesorado implicado en el programa</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/018-059.png" alt="Bloque Propuesta curricular del área"></button><figcaption>Propuesta curricular del área/materia/ámbito</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/018-060.png" alt="Bloque Propuesta de otros aspectos a trabajar"></button><figcaption>Propuesta de otros aspectos a trabajar en el programa</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/019-063.png" alt="Bloque Información y colaboración con la familia"></button><figcaption>Información y colaboración con la familia o representantes legales</figcaption></figure>
+      <figure><button data-z><img src="img/refuerzo/019-064.png" alt="Bloque Firma de los profesionales implicados"></button><figcaption>Firma de los profesionales implicados</figcaption></figure>
+    </div>
+    <ul class="lista">
+      <li><strong>Datos del alumno</strong>: datos generales del alumnado y sus tutores legales.</li>
+      <li><strong>Datos del profesorado implicado</strong>: tutor/a y profesionales de cada materia/área.</li>
+      <li><strong>Propuesta curricular</strong>: se repite por cada materia, con los elementos curriculares a reforzar.</li>
+      <li><strong>Otros aspectos a trabajar</strong>: también por cada materia a reforzar.</li>
+      <li><strong>Información y colaboración con la familia</strong>: firma de los representantes legales.</li>
+      <li><strong>Firma de los profesionales implicados</strong>.</li>
+    </ul>
+  </article>
+</div>
+</section>
+
+<!-- ============================ ABSENTISMO ============================ -->
+<section class="vista" id="v-absentismo">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol>
+    <li><a href="#a1">1. Introducción</a></li>
+    <li><a href="#a2">2. Acceso al módulo</a></li>
+    <li><a href="#a3">3. Gestión de alumnado absentista</a></li>
+    <li class="sub"><a href="#a31">3.1 Detalle sobre absentismo</a></li>
+    <li class="sub"><a href="#a32">3.2 Medidas preventivas</a></li>
+    <li class="sub"><a href="#a33">3.3 Relación del alumnado absentista</a></li>
+    <li><a href="#a4">4. Generar documentos</a></li>
+  </ol></aside>
+
+  <article>
+    <div class="cabecera-guia">
+      <span class="tipo">Manual de usuario</span>
+      <h1>Seguimiento del Absentismo Escolar</h1>
+      <div class="meta"><span>Junio 2022</span><span>Perfil: Dirección y análogo (centros concertados)</span></div>
+    </div>
+
+    <h2 id="a1"><span class="num">1</span> Introducción</h2>
+    <p>Se entiende por <strong>absentismo escolar</strong> la falta de asistencia regular y continuada del alumnado en edad de escolaridad obligatoria, sin motivo que lo justifique, a los centros docentes donde está escolarizado.</p>
+    <p>El primer paso del procedimiento de prevención es el <strong>control de la asistencia</strong> mediante el módulo de <em>Faltas de asistencia</em> de Séneca. Cuando las faltas son continuadas y pasan a ser absentismo, se usa el módulo <em>Seguimiento del absentismo</em>.</p>
+    <p>Existe situación de absentismo cuando las faltas sin justificar al cabo de un mes son:</p>
+    <div class="cifras">
+      <div class="cifra"><b>5 días</b><span>lectivos en Educación Primaria</span></div>
+      <div class="cifra"><b>25 horas</b><span>de clase en Educación Secundaria Obligatoria</span></div>
+      <div class="cifra"><b>25 %</b><span>o su equivalente de días lectivos u horas de clase</span></div>
+    </div>
+
+    <h2 id="a2"><span class="num">2</span> Acceso al módulo Seguimiento del absentismo</h2>
+    <p>Tras identificarse en Séneca, seleccionar <span class="ruta">Alumnado / Alumnado / Seguimiento del Absentismo Escolar</span>. Las opciones están disponibles para el perfil Dirección y análogo (centros concertados).</p>
+    <figure class="peq"><button data-z><img src="img/absentismo/004-012.png" alt="Menú Seguimiento del Absentismo Escolar"></button><figcaption>Menú Seguimiento del Absentismo Escolar</figcaption></figure>
+
+    <h2 id="a3"><span class="num">3</span> Gestión de alumnado absentista</h2>
+    <div class="nota importante">El control de asistencia se basa en el módulo <em>Faltas de asistencia</em>, por lo que es importante que esté completamente actualizado.</div>
+    <ol class="pasos">
+      <li>Entrar en <strong>Datos mensuales sobre Absentismo Escolar</strong> y seleccionar año académico, mes, curso y unidad.</li>
+      <li>Pulsar <span class="btn-ui">Selección de Alumnado Absentista</span> para ir a <strong>Alumnado candidato absentista</strong>, que muestra el nº de días y de módulos horarios con faltas injustificadas en el mes.</li>
+      <li>Marcar la columna <em>Selección</em> del alumnado absentista y pulsar <span class="btn-ui">Aceptar</span>.</li>
+    </ol>
+    <div class="dos">
+      <figure><button data-z><img src="img/absentismo/005-016.png" alt="Datos mensuales sobre absentismo escolar con botón de selección"></button><figcaption>Datos mensuales sobre absentismo escolar</figcaption></figure>
+      <figure><button data-z><img src="img/absentismo/005-017.png" alt="Alumnado candidato absentista con casillas de selección"></button><figcaption>Alumnado candidato absentista</figcaption></figure>
+    </div>
+    <div class="nota">Los datos proceden del módulo Faltas de asistencia. También se puede incorporar alumnado con el botón <em>Copiar del mes anterior</em>.</div>
+    <figure><button data-z><img src="img/absentismo/006-021.png" alt="Datos mensuales con alumnado absentista seleccionado y botón Copiar del mes anterior"></button><figcaption>Datos mensuales sobre absentismo escolar – alumnado seleccionado</figcaption></figure>
+
+    <h3 id="a31">3.1 Cumplimentar el detalle sobre absentismo</h3>
+    <p>Para detectar y prevenir situaciones de absentismo y coordinar la actuación entre administraciones, se pulsa el emergente <span class="btn-ui">Detalle</span> sobre el alumno o alumna. La pantalla <strong>Detalle del absentismo escolar</strong> siempre está habilitada para su edición.</p>
+    <figure><button data-z><img src="img/absentismo/007-025.png" alt="Emergente Detalle sobre alumnado absentista"></button><figcaption>Datos mensuales sobre absentismo escolar – emergente Detalle</figcaption></figure>
+    <p>Bloques de la pantalla:</p>
+    <ul class="lista">
+      <li><strong>Datos personales</strong> del alumno/a y de sus tutores legales.</li>
+      <li><strong>Nº de faltas injustificadas</strong> en días completos y módulos horarios por mes (campos editables).</li>
+      <li><strong>Otros datos relevantes</strong>: conductas contrarias a la convivencia, matrícula, hermanos matriculados y su absentismo.</li>
+      <li><strong>Medidas adoptadas por el centro</strong>, que se cumplimentan de forma escalonada según el momento del procedimiento.</li>
+    </ul>
+    <div class="dos">
+      <figure><button data-z><img src="img/absentismo/007-026.png" alt="Bloque de datos personales"></button><figcaption>Detalle – bloque de datos personales</figcaption></figure>
+      <figure><button data-z><img src="img/absentismo/008-030.png" alt="Bloque número de faltas injustificadas por mes"></button><figcaption>Detalle – nº de faltas injustificadas en el mes</figcaption></figure>
+    </div>
+    <figure><button data-z><img src="img/absentismo/008-031.png" alt="Bloque otros datos relevantes del alumno"></button><figcaption>Detalle – otros datos relevantes del alumno/a</figcaption></figure>
+
+    <h3>Procedimiento escalonado de medidas</h3>
+    <ol class="pasos">
+      <li><strong>Medidas preventivas y de seguimiento</strong>: actuaciones del centro, comunicación con los tutores legales y coordinación con el servicio de orientación.</li>
+      <li><strong>Comunicación por escrito</strong>: si la familia no acude a la entrevista ni se compromete, la dirección puede informarle por escrito de las responsabilidades en que incurre.</li>
+      <li><strong>Derivación a Servicios Sociales</strong>: si no se resuelve en el marco de la acción tutorial.</li>
+      <li><strong>Derivación a otros organismos e instituciones</strong>, si se considera conveniente.</li>
+      <li><strong>Resolución del caso</strong>, llegado el momento. Pulsar <span class="btn-ui">Aceptar</span> para grabar.</li>
+    </ol>
+    <figure><button data-z><img src="img/absentismo/009-035.png" alt="Medidas preventivas y de seguimiento"></button><figcaption>Medidas adoptadas por el centro, preventivas y de seguimiento</figcaption></figure>
+    <figure><button data-z><img src="img/absentismo/009-036.png" alt="Comunicación por escrito a los representantes legales"></button><figcaption>Comunicación por escrito a los representantes legales</figcaption></figure>
+    <div class="dos">
+      <figure><button data-z><img src="img/absentismo/010-040.png" alt="Derivación del caso a los Servicios Sociales"></button><figcaption>Derivación del caso a los Servicios Sociales</figcaption></figure>
+      <figure><button data-z><img src="img/absentismo/010-041.png" alt="Derivación del caso a Organismos e Instituciones"></button><figcaption>Derivación del caso a Organismos e Instituciones</figcaption></figure>
+    </div>
+    <figure class="peq"><button data-z><img src="img/absentismo/011-045.png" alt="Resolución del caso"></button><figcaption>Resolución del caso</figcaption></figure>
+
+    <h3 id="a32">3.2 Medidas preventivas adoptadas por el centro</h3>
+    <p>Desde <strong>Medidas preventivas adoptadas por el centro</strong> se indican las medidas de carácter general del año académico. Seleccionar el año, marcar las medidas y, si se marca <em>Otras actuaciones</em>, cumplimentar el <em>Resumen de otras actuaciones</em>. Pulsar Aceptar.</p>
+    <figure><button data-z><img src="img/absentismo/011-046.png" alt="Medidas preventivas adoptadas por el centro"></button><figcaption>Medidas preventivas adoptadas por el centro</figcaption></figure>
+
+    <h3 id="a33">3.3 Relación del alumnado absentista</h3>
+    <p>Desde <strong>Relación del alumnado absentista</strong>, seleccionando año académico, curso y unidad, se consulta el alumnado absentista con la relación mensual de días, tramos y días lectivos.</p>
+    <figure><button data-z><img src="img/absentismo/012-050.png" alt="Relación de alumnado absentista por meses"></button><figcaption>Relación de alumnado absentista</figcaption></figure>
+
+    <h2 id="a4"><span class="num">4</span> Generar documentos</h2>
+    <p>Los documentos del módulo se generan desde <span class="btn-ui">Documentos que se pueden Pedir</span> (cabecera), en la rama <span class="ruta">Alumnado / Seguimiento del Absentismo Escolar</span>.</p>
+    <div class="dos">
+      <figure><button data-z><img src="img/absentismo/013-054.png" alt="Opción permanente Documentos que se pueden pedir"></button><figcaption>Opción permanente «Documentos que se pueden Pedir»</figcaption></figure>
+      <figure><button data-z><img src="img/absentismo/013-055.png" alt="Documentos del módulo Seguimiento del Absentismo Escolar"></button><figcaption>Documentos del módulo Seguimiento del Absentismo Escolar</figcaption></figure>
+    </div>
+    <p>La mayoría de documentos muestran una pantalla de parámetros (variable según el documento); otros se generan directamente.</p>
+    <div class="dos">
+      <figure class="peq"><button data-z><img src="img/absentismo/014-059.png" alt="Aviso de documento en generación"></button><figcaption>Aviso de generación del documento</figcaption></figure>
+      <figure class="peq"><button data-z><img src="img/absentismo/014-060.png" alt="Aviso de generación finalizada"></button><figcaption>Aviso de finalización de generación</figcaption></figure>
+    </div>
+    <div class="nota">Se puede seguir trabajando mientras se genera; continúa aunque se abandone la sesión. El documento se abre desde el aviso o desde <span class="ruta">Utilidades / Documentos Solicitados</span>, donde se pulsa <em>Refrescar</em> para ver el progreso.</div>
+    <div class="dos">
+      <figure><button data-z><img src="img/absentismo/014-061.png" alt="Documentos solicitados con menú emergente"></button><figcaption>Documentos solicitados</figcaption></figure>
+      <figure><button data-z><img src="img/absentismo/015-065.png" alt="Documentos solicitados con botón Refrescar"></button><figcaption>Documentos solicitados – botón Refrescar</figcaption></figure>
+    </div>
+    <p>Opciones del menú emergente: <em>Ver documento</em>, <em>Descargar documento</em>, <em>Borrar</em> y <em>Enviar al libro de salida</em>.</p>
+    <div class="nota">Las opciones <em>Enviar a bandeja de firma</em>, <em>Firmar con tarjeta del docente</em> y <em>Firmar con certificado digital</em> solo están disponibles en documentos que permiten firma electrónica.</div>
+  </article>
+</div>
+</section>
+
+<!-- ============================ INNOVACION ============================ -->
+<section class="vista" id="v-innovacion">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol>
+    <li><a href="#n0">Normativa</a></li>
+    <li><a href="#n1">Paso 1. Acceso a la solicitud</a></li>
+    <li><a href="#n2">Paso 2. Tipo de proyecto</a></li>
+    <li><a href="#n3">Paso 3. Datos de la solicitud</a></li>
+    <li><a href="#n4">Paso 4. Participantes</a></li>
+    <li><a href="#n5">Paso 5. Generación del documento</a></li>
+    <li><a href="#n6">Paso 6. Firma y adjuntar proyecto</a></li>
+  </ol></aside>
+
+  <article>
+    <div class="cabecera-guia">
+      <span class="tipo">Tramitación de la solicitud en Séneca</span>
+      <h1>Proyectos de Innovación Educativa</h1>
+      <div class="meta"><span>Sevilla · 16/01/2020</span><span>Perfil: Profesorado</span><span>D. G. de Formación del Profesorado e Innovación Educativa</span></div>
+    </div>
+
+    <h2 id="n0"><span class="num">i</span> Normativa de referencia</h2>
+    <p><strong>Orden de 14 de enero de 2009</strong>, por la que se regulan las medidas de apoyo, aprobación y reconocimiento al profesorado para la realización de proyectos de investigación e innovación educativa y de elaboración de materiales curriculares.</p>
+    <p>Guía para solicitar en Séneca un proyecto de <strong>innovación educativa y desarrollo curricular</strong>.</p>
+    <div class="nota importante">El proyecto elaborado, <strong>en archivo comprimido</strong>, se adjunta al final del proceso, en el momento de la firma. Ten preparado también el currículum de las personas solicitantes y el <strong>DNI (con letra)</strong> de cada participante.</div>
+
+    <h2 id="n1"><span class="num">1</span> Acceso a la solicitud</h2>
+    <p>Accede a Séneca con perfil <strong>Profesorado</strong>. En el menú de la izquierda elige <span class="ruta">Centro</span> y después <span class="ruta">Proyectos educativos</span>. Pulsa el icono de <em>Nuevo</em> en la parte superior derecha.</p>
+    <figure><button data-z><img src="img/proyectos/003-003.png" alt="Menú Centro, Proyectos educativos y botón de nueva solicitud"></button><figcaption>Relación de proyectos educativos coordinados por el empleado/a: 1º Centro, 2º Proyectos educativos, 3º Nuevo</figcaption></figure>
+
+    <h2 id="n2"><span class="num">2</span> Elección del tipo de proyecto</h2>
+    <p>En el desplegable <em>Plan/Proyecto Educativo</em> selecciona <strong>Proyectos de innovación educativa y desarrollo curricular</strong>.</p>
+    <figure><button data-z><img src="img/proyectos/003-004.png" alt="Desplegable con los tipos de proyecto educativo"></button><figcaption>Planes y proyectos educativos solicitados: selección del tipo de proyecto</figcaption></figure>
+
+    <h2 id="n3"><span class="num">3</span> Introducción de los datos de la solicitud</h2>
+    <ol class="pasos">
+      <li>Rellena todos los apartados del formulario. Los campos con asterisco (*) son obligatorios.</li>
+      <li>Pulsa <span class="btn-ui">Aceptar</span> (✓, arriba a la derecha). Un texto al final de la página recuerda que hay que aceptar para poder grabar a los participantes.</li>
+      <li>Una ventana informativa recuerda que hay que generar y firmar el documento de solicitud.</li>
+    </ol>
+    <figure><button data-z><img src="img/proyectos/004-006.png" alt="Formulario de solicitud con indicaciones para rellenar y aceptar"></button><figcaption>Formulario de solicitud: rellenar y aceptar</figcaption></figure>
+    <figure class="peq"><button data-z><img src="img/proyectos/004-008.png" alt="Texto al final del formulario y botón Acepta"></button><figcaption>Aviso al final de la página: aceptar para poder grabar los participantes</figcaption></figure>
+    <figure class="peq"><button data-z><img src="img/proyectos/004-010.png" alt="Ventana: Recuerde generar y firmar el documento de solicitud adjuntando el proyecto comprimido"></button><figcaption>Recordatorio: generar y firmar el documento adjuntando el proyecto y el currículum</figcaption></figure>
+    <div class="nota importante">Si el proyecto es en equipo, es <strong>obligatorio grabar a los participantes antes de generar la solicitud</strong>. Tras aceptar la pantalla aparece un botón para añadirlos.</div>
+
+    <h2 id="n4"><span class="num">4</span> Introducción de los participantes del proyecto</h2>
+    <p>Al aceptar aparece un nuevo botón en la parte superior de la pantalla: haz clic en él para grabar a los participantes.</p>
+    <figure><button data-z><img src="img/proyectos/005-013.png" alt="Formulario de solicitud con botón para añadir participantes"></button><figcaption>Formulario de solicitud: «Pinchar para añadir participantes»</figcaption></figure>
+    <ol class="pasos">
+      <li>Elige el <strong>sector</strong> al que pertenece cada persona.</li>
+      <li>Haz clic en el botón superior para <strong>añadir los datos</strong> de las personas solicitantes.</li>
+      <li>Pulsa <span class="btn-ui">Añadir participante</span> e introduce el <strong>DNI con letra</strong>; después valida (✓).</li>
+      <li>Repite los pasos 2 y 3 para cada persona del mismo sector.</li>
+      <li>Haz clic en la flecha <img src="img/proyectos/006-020.png" alt="volver" style="display:inline;height:1.4em;vertical-align:middle"> para volver al paso 1 y grabar personas de otro sector.</li>
+    </ol>
+    <div class="dos">
+      <figure><button data-z><img src="img/proyectos/005-014.png" alt="Selección del sector del participante"></button><figcaption>1. Seleccionar el sector al que pertenecen los participantes</figcaption></figure>
+      <figure><button data-z><img src="img/proyectos/005-015.png" alt="Botón superior para añadir participantes"></button><figcaption>2. Añadir participantes</figcaption></figure>
+    </div>
+    <div class="dos">
+      <figure><button data-z><img src="img/proyectos/006-017.png" alt="Añadir participante introduciendo DNI y validar"></button><figcaption>3. Añadir participante con DNI y validar</figcaption></figure>
+      <figure><button data-z><img src="img/proyectos/006-018.png" alt="Participantes añadidos e indicación de volver con la flecha"></button><figcaption>Participantes grabados: volver con la flecha superior izquierda</figcaption></figure>
+    </div>
+
+    <h2 id="n5"><span class="num">5</span> Generación del documento</h2>
+    <p>Haz de nuevo clic en la flecha <img src="img/proyectos/006-020.png" alt="volver" style="display:inline;height:1.4em;vertical-align:middle"> para volver a la pantalla inicial de la solicitud y pulsa el icono para <strong>generar el documento de solicitud</strong>.</p>
+    <figure><button data-z><img src="img/proyectos/007-023.png" alt="Formulario de solicitud con icono para generar el documento"></button><figcaption>Formulario de solicitud: icono para generar la solicitud</figcaption></figure>
+    <p>Una vez generado, Séneca avisa de que está disponible en <span class="ruta">Documentos solicitados</span>.</p>
+    <figure><button data-z><img src="img/proyectos/007-025.png" alt="Documentos solicitados con menú emergente de firma"></button><figcaption>Documentos solicitados: opciones de firma sobre el documento generado</figcaption></figure>
+
+    <h2 id="n6"><span class="num">6</span> Firma del documento generado y adjuntar el proyecto</h2>
+    <p>Selecciona el documento generado y <strong>fírmalo digitalmente</strong>.</p>
+    <div class="nota importante"><strong>No enviar a la bandeja de firma.</strong> Se recomienda firmar con la <strong>tarjeta DIPA</strong> (disponible para todo el profesorado en el Portal del Personal Docente) o con <strong>certificado digital</strong>.</div>
+    <p>Con la opción <em>Firmar con tarjeta del docente</em>, en la siguiente pantalla:</p>
+    <ol class="pasos">
+      <li>Introduce las <strong>coordenadas</strong> que se solicitan de tu tarjeta DIPA.</li>
+      <li>Marca la casilla de declaración y comprueba que el documento contiene los datos correctos.</li>
+      <li>Al final de la página, <strong>adjunta el archivo comprimido</strong> con el proyecto y el currículum de las personas solicitantes.</li>
+      <li>Pulsa <span class="btn-ui">Firmar con coordenadas</span>.</li>
+    </ol>
+    <figure><button data-z><img src="img/proyectos/008-027.png" alt="Pantalla de firma digital con tarjeta del docente: coordenadas"></button><figcaption>Firma digital con tarjeta del docente: coordenadas y documento a firmar</figcaption></figure>
+    <figure><button data-z><img src="img/proyectos/008-028.png" alt="Campo para adjuntar archivos antes de firmar"></button><figcaption>Adjuntar archivos: proyecto comprimido antes de firmar</figcaption></figure>
+    <div class="nota importante">Antes de firmar, no olvides adjuntar el proyecto en formato comprimido.</div>
+    <figure class="peq"><button data-z><img src="img/proyectos/008-030.png" alt="Botón Firmar con coordenadas"></button><figcaption>Botón «Firmar con coordenadas»</figcaption></figure>
+  </article>
+</div>
+</section>
+
+<!-- ============================ MATERIALES ============================ -->
+<section class="vista" id="v-materiales">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol>
+    <li><a href="#m0">Normativa</a></li>
+    <li><a href="#m1">Paso 1. Acceso a la solicitud</a></li>
+    <li><a href="#m2">Paso 2. Tipo de proyecto</a></li>
+    <li><a href="#m3">Paso 3. Datos de la solicitud</a></li>
+    <li><a href="#m4">Paso 4. Participantes</a></li>
+    <li><a href="#m5">Paso 5. Generación del documento</a></li>
+    <li><a href="#m6">Paso 6. Firma y adjuntar proyecto</a></li>
+  </ol></aside>
+
+  <article>
+    <div class="cabecera-guia">
+      <span class="tipo">Tramitación de la solicitud en Séneca</span>
+      <h1>Proyectos de Elaboración de Materiales</h1>
+      <div class="meta"><span>Sevilla · 16/01/2020</span><span>Perfil: Profesorado</span><span>D. G. de Formación del Profesorado e Innovación Educativa</span></div>
+    </div>
+
+    <h2 id="m0"><span class="num">i</span> Normativa de referencia</h2>
+    <p><strong>Orden de 14 de enero de 2009</strong>, por la que se regulan las medidas de apoyo, aprobación y reconocimiento al profesorado para la realización de proyectos de investigación e innovación educativa y de elaboración de materiales curriculares.</p>
+    <p>Guía para solicitar en Séneca un proyecto de <strong>elaboración de materiales y recursos didácticos</strong>.</p>
+    <div class="nota importante">El proyecto elaborado, <strong>en archivo comprimido</strong>, se adjunta al final del proceso, en el momento de la firma. Ten preparado también el currículum de las personas solicitantes y el <strong>DNI (con letra)</strong> de cada participante.</div>
+
+    <h2 id="m1"><span class="num">1</span> Acceso a la solicitud</h2>
+    <p>Accede a Séneca con perfil <strong>Profesorado</strong>. En el menú de la izquierda elige <span class="ruta">Centro</span> y después <span class="ruta">Proyectos educativos</span>. Pulsa el icono de <em>Nuevo</em> en la parte superior derecha.</p>
+    <figure><button data-z><img src="img/proyectos/003-003.png" alt="Menú Centro, Proyectos educativos y botón de nueva solicitud"></button><figcaption>Relación de proyectos educativos coordinados por el empleado/a: 1º Centro, 2º Proyectos educativos, 3º Nuevo</figcaption></figure>
+
+    <h2 id="m2"><span class="num">2</span> Elección del tipo de proyecto</h2>
+    <p>En el desplegable <em>Plan/Proyecto Educativo</em> selecciona <strong>Proyectos de elaboración de materiales y recursos didácticos</strong>.</p>
+    <figure><button data-z><img src="img/proyectos/003-004.png" alt="Desplegable con los tipos de proyecto educativo"></button><figcaption>Planes y proyectos educativos solicitados: selección del tipo de proyecto</figcaption></figure>
+
+    <h2 id="m3"><span class="num">3</span> Introducción de los datos de la solicitud</h2>
+    <ol class="pasos">
+      <li>Rellena todos los apartados del formulario. Los campos con asterisco (*) son obligatorios.</li>
+      <li>Pulsa <span class="btn-ui">Aceptar</span> (✓, arriba a la derecha). Un texto al final de la página recuerda que hay que aceptar para poder grabar a los participantes.</li>
+      <li>Una ventana informativa recuerda que hay que generar y firmar el documento de solicitud.</li>
+    </ol>
+    <figure><button data-z><img src="img/proyectos/004-006.png" alt="Formulario de solicitud con indicaciones para rellenar y aceptar"></button><figcaption>Formulario de solicitud: rellenar y aceptar</figcaption></figure>
+    <figure class="peq"><button data-z><img src="img/proyectos/004-008.png" alt="Texto al final del formulario y botón Acepta"></button><figcaption>Aviso al final de la página: aceptar para poder grabar los participantes</figcaption></figure>
+    <figure class="peq"><button data-z><img src="img/proyectos/004-010.png" alt="Ventana: Recuerde generar y firmar el documento de solicitud adjuntando el proyecto comprimido"></button><figcaption>Recordatorio: generar y firmar el documento adjuntando el proyecto y el currículum</figcaption></figure>
+    <div class="nota importante">Si el proyecto es en equipo, es <strong>obligatorio grabar a los participantes antes de generar la solicitud</strong>. Tras aceptar la pantalla aparece un botón para añadirlos.</div>
+
+    <h2 id="m4"><span class="num">4</span> Introducción de los participantes del proyecto</h2>
+    <p>Al aceptar aparece un nuevo botón en la parte superior de la pantalla: haz clic en él para grabar a los participantes.</p>
+    <figure><button data-z><img src="img/proyectos/005-013.png" alt="Formulario de solicitud con botón para añadir participantes"></button><figcaption>Formulario de solicitud: «Pinchar para añadir participantes»</figcaption></figure>
+    <ol class="pasos">
+      <li>Elige el <strong>sector</strong> al que pertenece cada persona.</li>
+      <li>Haz clic en el botón superior para <strong>añadir los datos</strong> de las personas solicitantes.</li>
+      <li>Pulsa <span class="btn-ui">Añadir participante</span> e introduce el <strong>DNI con letra</strong>; después valida (✓).</li>
+      <li>Repite los pasos 2 y 3 para cada persona del mismo sector.</li>
+      <li>Haz clic en la flecha <img src="img/proyectos/006-020.png" alt="volver" style="display:inline;height:1.4em;vertical-align:middle"> para volver al paso 1 y grabar personas de otro sector.</li>
+    </ol>
+    <div class="dos">
+      <figure><button data-z><img src="img/proyectos/005-014.png" alt="Selección del sector del participante"></button><figcaption>1. Seleccionar el sector al que pertenecen los participantes</figcaption></figure>
+      <figure><button data-z><img src="img/proyectos/005-015.png" alt="Botón superior para añadir participantes"></button><figcaption>2. Añadir participantes</figcaption></figure>
+    </div>
+    <div class="dos">
+      <figure><button data-z><img src="img/proyectos/006-017.png" alt="Añadir participante introduciendo DNI y validar"></button><figcaption>3. Añadir participante con DNI y validar</figcaption></figure>
+      <figure><button data-z><img src="img/proyectos/006-018.png" alt="Participantes añadidos e indicación de volver con la flecha"></button><figcaption>Participantes grabados: volver con la flecha superior izquierda</figcaption></figure>
+    </div>
+
+    <h2 id="m5"><span class="num">5</span> Generación del documento</h2>
+    <p>Haz de nuevo clic en la flecha <img src="img/proyectos/006-020.png" alt="volver" style="display:inline;height:1.4em;vertical-align:middle"> para volver a la pantalla inicial de la solicitud y pulsa el icono para <strong>generar el documento de solicitud</strong>.</p>
+    <figure><button data-z><img src="img/proyectos/007-023.png" alt="Formulario de solicitud con icono para generar el documento"></button><figcaption>Formulario de solicitud: icono para generar la solicitud</figcaption></figure>
+    <p>Una vez generado, Séneca avisa de que está disponible en <span class="ruta">Documentos solicitados</span>.</p>
+    <figure><button data-z><img src="img/proyectos/007-025.png" alt="Documentos solicitados con menú emergente de firma"></button><figcaption>Documentos solicitados: opciones de firma sobre el documento generado</figcaption></figure>
+
+    <h2 id="m6"><span class="num">6</span> Firma del documento generado y adjuntar el proyecto</h2>
+    <p>Selecciona el documento generado y <strong>fírmalo digitalmente</strong>.</p>
+    <div class="nota importante"><strong>No enviar a la bandeja de firma.</strong> Se recomienda firmar con la <strong>tarjeta DIPA</strong> (disponible para todo el profesorado en el Portal del Personal Docente) o con <strong>certificado digital</strong>.</div>
+    <p>Con la opción <em>Firmar con tarjeta del docente</em>, en la siguiente pantalla:</p>
+    <ol class="pasos">
+      <li>Introduce las <strong>coordenadas</strong> que se solicitan de tu tarjeta DIPA.</li>
+      <li>Marca la casilla de declaración y comprueba que el documento contiene los datos correctos.</li>
+      <li>Al final de la página, <strong>adjunta el archivo comprimido</strong> con el proyecto y el currículum de las personas solicitantes.</li>
+      <li>Pulsa <span class="btn-ui">Firmar con coordenadas</span>.</li>
+    </ol>
+    <figure><button data-z><img src="img/proyectos/008-027.png" alt="Pantalla de firma digital con tarjeta del docente: coordenadas"></button><figcaption>Firma digital con tarjeta del docente: coordenadas y documento a firmar</figcaption></figure>
+    <figure><button data-z><img src="img/proyectos/008-028.png" alt="Campo para adjuntar archivos antes de firmar"></button><figcaption>Adjuntar archivos: proyecto comprimido antes de firmar</figcaption></figure>
+    <div class="nota importante">Antes de firmar, no olvides adjuntar el proyecto en formato comprimido.</div>
+    <figure class="peq"><button data-z><img src="img/proyectos/008-030.png" alt="Botón Firmar con coordenadas"></button><figcaption>Botón «Firmar con coordenadas»</figcaption></figure>
+  </article>
+</div>
+</section>
+
+
+<!-- ============================ MOODLE ============================ -->
+<section class="vista" id="v-moodle">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol><li><a href="#md1">1. Introducción</a></li><li><a href="#md2">2. Moodle Centros</a></li><li><a href="#md3">3. Área personal</a></li><li class="sub"><a href="#md31">3.1 Perfil de usuario</a></li><li><a href="#md4">4. Dentro de un curso</a></li><li class="sub"><a href="#md41">4.1 Foro Avisos</a></li><li class="sub"><a href="#md42">4.2 Sala de videoconferencia</a></li><li class="sub"><a href="#md43">4.3 Cuestionarios</a></li><li class="sub"><a href="#md44">4.4 Tareas</a></li><li class="sub"><a href="#md45">4.5 Correo interno</a></li><li><a href="#md5">5. Enlaces de interés</a></li></ol></aside>
+  <article>
+    <div class="cabecera-guia"><span class="tipo">Manual de usuario</span><h1>Gestión de Moodle Centros · Usuario alumnado</h1><div class="meta"><span>08/04/2020</span><span>Perfil: Alumnado</span><span>D. G. de Formación del Profesorado e Innovación Educativa</span></div></div>
+    
+<h2 id="md1"><span class="num">1</span> Introducción</h2>
+<p>Moodle es una plataforma para la gestión del aprendizaje a distancia, también conocida como <strong>Aula Virtual</strong> o LMS (<em>Learning Management System</em>). Es software libre y gratuito y no necesitas instalar nada: basta cualquier navegador web (Firefox, Chrome, Safari…).</p>
+<p>Permite a tu profesorado compartir recursos (imágenes, vídeos, enlaces, presentaciones, actividades interactivas, apuntes…) y proponer actividades y tareas que pueden ser evaluadas. También puedes comunicarte con tu grupo y con el profesorado mediante videoconferencia, foros, chat y mensajería.</p>
+
+<h2 id="md2"><span class="num">2</span> Moodle Centros</h2>
+<p>Es la plataforma que la Consejería pone a disposición de todos los centros sostenidos con fondos públicos; cada centro decide si la utiliza. Profesorado y alumnado acceden con sus <strong>credenciales IdEA</strong> (las mismas de Séneca y Pasen).</p>
+<p>Dirección de acceso, común para todos los centros: <a href="https://educacionadistancia.juntadeandalucia.es/centros/" target="_blank" rel="noopener"><strong>educacionadistancia.juntadeandalucia.es/centros</strong></a></p>
+<div class="nota">Tu tutor o tutora debe haberte facilitado la credencial (usuario y contraseña). La credencial de acceso a Moodle Centros es <strong>la tuya, no la de tu familia</strong>. Si no la recuerdas, consulta la guía <a href="#idea-pasen">Credenciales IdEA en Pasen/iPasen</a>.</div>
+<figure><button data-z><img src="img/moodle/003-002.png" alt="Pantalla de acceso a Moodle Centros"></button><figcaption>Portada de la plataforma Moodle Centros</figcaption></figure>
+<h3>Partes de la pantalla</h3>
+<figure><button data-z><img src="img/moodle/004-017.png" alt="Portada con los bloques cabecera, menú principal, navegación, curso y ajustes"></button><figcaption>Bloques de la pantalla principal</figcaption></figure>
+<dl class="campos">
+  <dt>Cabecera</dt><dd>Nombre del centro y logo de la Junta. Pulsando el logo vuelves siempre a la portada.</dd>
+  <dt>Menú principal</dt><dd>Expandir/contraer la navegación, ocultar la cabecera, ayuda (formulario CAUCE), notificaciones, correo y menú de usuario.</dd>
+  <dt>Navegación (izquierda)</dt><dd>Acceso a tus cursos (aulas virtuales), calendario, archivos privados y punto de encuentro.</dd>
+  <dt>Ajustes (derecha)</dt><dd>Gestión de aulas, cursos, calendario y archivos. Se oculta o muestra con su botón.</dd>
+  <dt>Curso (central)</dt><dd>Todas tus aulas activas. Puedes cambiar cómo se presentan con el botón superior derecho.</dd>
+</dl>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/moodle/005-019.png" alt="Selector Último accedido"></button><figcaption>Ordenar cursos (último accedido / nombre)</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/moodle/005-020.png" alt="Botón mostrar u ocultar bloques"></button><figcaption>Mostrar / ocultar bloques</figcaption></figure>
+</div>
+<p>Debajo de cada aula encontrarás accesos rápidos:</p>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/moodle/005-021.png" alt="Tarjeta de curso con accesos rápidos"></button><figcaption>Accesos rápidos de cada aula</figcaption></figure>
+  <ol class="pasos">
+    <li><strong>Cuestionario</strong>: lista de cuestionarios o exámenes del curso.</li>
+    <li><strong>Tareas</strong>: trabajos que tienes que realizar o entregar.</li>
+    <li><strong>Foro</strong>: listado de foros (preguntas, avisos del profesorado…).</li>
+    <li><strong>Calificaciones</strong>: tus notas en cada actividad.</li>
+    <li><strong>Scorm</strong>: páginas con textos, imágenes o elementos interactivos.</li>
+  </ol>
+</div>
+
+<h2 id="md3"><span class="num">3</span> Área personal</h2>
+<p>Ofrece una visión de conjunto de todas tus aulas virtuales (generalmente una por materia) y de las actividades que requieren tu atención.</p>
+<figure><button data-z><img src="img/moodle/006-023.png" alt="Área personal con los cursos"></button><figcaption>Área personal</figcaption></figure>
+<h3 id="md31">3.1 Perfil de usuario</h3>
+<p>Desde el <strong>menú de usuario</strong> accedes a tu perfil y a tus <em>Preferencias</em>; por ejemplo, para añadir una imagen.</p>
+<figure><button data-z><img src="img/moodle/006-024.png" alt="Menú de usuario desplegado con la opción Perfil"></button><figcaption>Menú de usuario → Perfil</figcaption></figure>
+<figure><button data-z><img src="img/moodle/007-027.png" alt="Perfil de usuario con el menú de preferencias"></button><figcaption>Perfil de usuario y preferencias</figcaption></figure>
+<ul class="lista">
+  <li><strong>Editar perfil</strong>: modificar el correo y quién puede verlo, añadir una imagen…</li>
+  <li><strong>Idioma</strong>: español, inglés o francés.</li>
+  <li><strong>Foro</strong>: resumen por email, autosuscripciones, rastreo.</li>
+  <li><strong>Editor de texto</strong>: Atto (por defecto) o TinyMCE.</li>
+  <li><strong>Calendario</strong>: formato de hora, eventos, primer día de la semana…</li>
+  <li><strong>Notificaciones</strong>: avisos de nuevas publicaciones, tareas o insignias (icono de campana); también pueden llegar a tu correo.</li>
+</ul>
+<div class="nota">Las preferencias de mensajes están deshabilitadas: para escribir a otras personas usa el <strong>Módulo de correo</strong> del menú superior. Recuerda pulsar <span class="btn-ui">Actualizar información personal</span> antes de salir.</div>
+<figure><button data-z><img src="img/moodle/008-029.png" alt="Pestaña Detalles del perfil"></button><figcaption>Perfil personal · Detalles</figcaption></figure>
+<p>Dentro de un curso, el perfil muestra: <strong>detalles de usuario</strong>, <strong>detalles del curso</strong>, <strong>miscelánea</strong> (mensajes en foros), <strong>informes</strong> (calificaciones) y <strong>actividad</strong> (primer y último acceso).</p>
+
+<h2 id="md4"><span class="num">4</span> Qué encontramos dentro de un curso</h2>
+<p>Las partes principales son el <strong>diagrama de temas</strong> (en el centro, dividido en secciones con contenidos, recursos y actividades) y los bloques. Cada recurso o actividad tiene un icono y un nombre que sirve de enlace. El <strong>camino de migas</strong> (arriba) permite saltar de un sitio a otro.</p>
+<figure><button data-z><img src="img/moodle/008-030.png" alt="Curso con diagrama de temas y camino de migas"></button><figcaption>Diagrama de temas y camino de migas</figcaption></figure>
+<h3 id="md41">4.1 Foro Avisos</h3>
+<p>Funciona como un <strong>tablón de anuncios</strong> de la materia. Los mensajes llegan automáticamente a tu correo (si lo tienes actualizado y las notificaciones configuradas).</p>
+<ul class="lista"><li>Todo el alumnado está suscrito y no puede cambiarlo.</li><li>El alumnado no puede escribir en él.</li></ul>
+<figure><button data-z><img src="img/moodle/009-032.png" alt="Curso con el Foro Avisos marcado"></button><figcaption>Foro Avisos dentro del curso</figcaption></figure>
+<h3 id="md42">4.2 Sala de videoconferencia</h3>
+<p>Permite comunicarte en tiempo real con tu profesorado y tu grupo. Las salas las crea el profesorado y se anuncian en el Foro Avisos con día y hora.</p>
+<ol class="pasos">
+  <li>Entra en <strong>Sala de videoconferencias</strong>, elige la sala indicada y pulsa <span class="btn-ui">Unirse a la sesión</span>.</li>
+  <li>Concede al navegador permiso para usar el micrófono y la cámara.</li>
+  <li>En la sala puedes silenciar el micrófono, apagar la cámara, levantar la mano, chatear o ver quién está conectado.</li>
+  <li>Si la sesión se grabó, la encontrarás en el menú de la sala → <strong>Grabaciones</strong>.</li>
+</ol>
+<figure><button data-z><img src="img/moodle/010-035.png" alt="Curso con el enlace a la Sala de videoconferencia"></button><figcaption>Acceso a la sala de videoconferencia</figcaption></figure>
+<div class="dos">
+  <figure><button data-z><img src="img/moodle/010-036.png" alt="Listado de sesiones de videoconferencia"></button><figcaption>Sesiones disponibles</figcaption></figure>
+  <figure><button data-z><img src="img/moodle/011-038.png" alt="Menú de la sala con Sesiones y Grabaciones"></button><figcaption>Menú de la sala: Sesiones y Grabaciones</figcaption></figure>
+</div>
+<figure><button data-z><img src="img/moodle/010-034.png" alt="Interior de una sesión de videoconferencia"></button><figcaption>Dentro de la sesión de videoconferencia</figcaption></figure>
+<h3 id="md43">4.3 Cuestionarios</h3>
+<p>Actividad para tu autoevaluación o para que te evalúe el profesorado, como un examen: opción múltiple, verdadero/falso, respuesta corta… Se distinguen por un <strong>icono rojo con forma de lista</strong>.</p>
+<figure><button data-z><img src="img/moodle/011-039.png" alt="Curso con un cuestionario"></button><figcaption>Cuestionario dentro del curso</figcaption></figure>
+<h3 id="md44">4.4 Tareas</h3>
+<p>Los trabajos propuestos tienen un <strong>icono azul</strong>. Dentro verás las indicaciones, los recursos, la fecha de entrega, la nota y los comentarios del profesorado. Para entregar un archivo pulsa <span class="btn-ui">Agregar entrega</span> y adjúntalo en el formato indicado (odt, pdf, doc…).</p>
+<figure><button data-z><img src="img/moodle/012-041.png" alt="Pantalla de una tarea con estado de la entrega"></button><figcaption>Tarea: estado de la entrega y botón Agregar entrega</figcaption></figure>
+<figure><button data-z><img src="img/moodle/012-042.png" alt="Pantalla para subir el archivo de la tarea"></button><figcaption>Subir la entrega</figcaption></figure>
+<div class="nota importante">Antes de abandonar la pantalla, no olvides <strong>guardar los cambios</strong>.</div>
+<h3 id="md45">4.5 Correo interno Moodle</h3>
+<div class="dos">
+  <div>
+    <p>Con el icono del sobre de la parte superior puedes enviar y recibir mensajes sin tener cuenta de correo electrónico. Con <strong>Redactar</strong> escribes a tu profesorado o a tus compañeros.</p>
+    <ul class="lista"><li><strong>Bandeja de entrada</strong>: mensajes recibidos.</li><li><strong>Destacados</strong>: los que hayas marcado.</li><li><strong>Borradores</strong>: guardados sin enviar.</li><li><strong>Basura</strong>: eliminados.</li></ul>
+    <p>Si la persona destinataria lo tiene configurado, también recibirá un email.</p>
+  </div>
+  <figure class="peq"><button data-z><img src="img/moodle/013-046.png" alt="Menú del módulo de correo"></button><figcaption>Módulo de correo interno</figcaption></figure>
+</div>
+
+<h2 id="md5"><span class="num">5</span> Enlaces de interés</h2>
+<ul class="lista"><li><strong>eAprendizaje</strong>: punto de encuentro de la comunidad educativa, con recursos y recomendaciones.</li><li><a href="https://educacionadistancia.juntadeandalucia.es/centros/" target="_blank" rel="noopener">Acceso a Moodle Centros</a></li></ul>
+
+  </article>
+</div>
+</section>
+
+<!-- ============================ IDEA-PASEN ============================ -->
+<section class="vista" id="v-idea-pasen">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol><li><a href="#ip1">1. Introducción</a></li><li><a href="#ip2">2. Recuperar contraseña</a></li><li><a href="#ip3">3. Autologin</a></li><li><a href="#ip4">4. Certificado digital</a></li><li><a href="#ip5">5. Activar alumnado en Moodle con iPasen</a></li></ol></aside>
+  <article>
+    <div class="cabecera-guia"><span class="tipo">Manual de usuario</span><h1>Credenciales IdEA en Pasen/iPasen</h1><div class="meta"><span>01/10/2020</span><span>Alumnado y familias</span><span>D. G. de Formación del Profesorado e Innovación Educativa</span></div></div>
+    
+<h2 id="ip1"><span class="num">1</span> Introducción</h2>
+<p>Las credenciales <strong>IdEA</strong> (Identificador Educativo Andaluz) están formadas por un <strong>nombre de usuario</strong> y una <strong>clave</strong>. Alumnado y familias las usan para acceder a Pasen, MoocEdu, Moodle Centros y otros portales.</p>
+<p>El usuario lo activa el equipo directivo en Séneca (en el curso 20/21 se activó por defecto para todo el alumnado). Existen además otros procedimientos para activar usuarios o regenerar contraseñas.</p>
+<div class="nota">Si quieres entrar en Moodle Centros y no recuerdas la contraseña, el método más eficaz es la <strong>app iPasen</strong> (<a href="#ip5">punto 5</a>).</div>
+<h3>¿En qué situación estás?</h3>
+<table class="t">
+<tr><th>Usuario IdEA</th><th>Contraseña</th><th>Qué hacer</th></tr>
+<tr><td>Conocido</td><td>Conocida</td><td>Nada. Si no accede a Moodle Centros, ver <a href="#ip5">punto 5</a>.</td></tr>
+<tr><td>Conocido</td><td>No</td><td>Recuperarla desde Pasen (<a href="#ip2">punto 2</a>) · Acceder con certificado digital (<a href="#ip4">punto 4</a>) · Pedir una nueva al equipo directivo · Autologin (<a href="#ip3">punto 3</a>, necesita DNI).</td></tr>
+<tr><td>No activo o no conocido</td><td>No</td><td>Autologin (<a href="#ip3">punto 3</a>, necesita DNI) · Certificado digital (<a href="#ip4">punto 4</a>) · Pedir al centro que active usuario y contraseña · Ver <a href="#ip5">punto 5</a>.</td></tr>
+</table>
+<p>Acceso a Pasen desde el portal de la Consejería, menú <strong>Familias</strong>:</p>
+<div class="dos">
+  <figure><button data-z><img src="img/idea-pasen/004-005.png" alt="Portal de la Consejería, sección Familias con acceso a Pasen"></button><figcaption>Portal de la Consejería · Familias · PASEN</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/idea-pasen/004-004.png" alt="Recuadro Acceso Pasen con usuario y contraseña"></button><figcaption>Acceso a Pasen</figcaption></figure>
+</div>
+<figure class="peq"><button data-z><img src="img/idea-pasen/004-003.png" alt="Enlaces Acceso con certificado digital, Olvidó su contraseña y No tengo acceso"></button><figcaption>Opciones de la pantalla de inicio de Pasen</figcaption></figure>
+
+<h2 id="ip2"><span class="num">2</span> Recuperar contraseña con Pasen/iPasen</h2>
+<p>Para quien <strong>conoce su usuario IdEA</strong> pero no la contraseña.</p>
+<ol class="pasos">
+  <li>En la pantalla de inicio de Pasen pulsa <span class="btn-ui">¿Olvidó su contraseña?</span>.</li>
+  <li>Escribe tu usuario IdEA y el texto del captcha, y pulsa <span class="btn-ui">Aceptar</span>.</li>
+  <li>Responde a los <strong>datos para la recuperación de la clave</strong> (pregunta de seguridad).</li>
+  <li>Elige cómo recibir la nueva contraseña: <strong>correo electrónico o SMS</strong>.</li>
+  <li>Si es tu primer acceso, Pasen te pedirá cambiar la contraseña recibida.</li>
+</ol>
+<div class="dos">
+  <figure><button data-z><img src="img/idea-pasen/004-006.png" alt="Formulario con nombre de usuario IdEA y captcha"></button><figcaption>Usuario IdEA y captcha</figcaption></figure>
+  <figure><button data-z><img src="img/idea-pasen/005-009.png" alt="Pregunta de seguridad para recuperar la clave"></button><figcaption>Datos para la recuperación de la clave</figcaption></figure>
+</div>
+<figure><button data-z><img src="img/idea-pasen/005-010.png" alt="Elección de recibir la clave por correo o SMS"></button><figcaption>Medio para recibir la nueva clave</figcaption></figure>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-pasen/005-012.png" alt="Aviso de que la contraseña nunca ha sido modificada"></button><figcaption>Aviso de cambio obligatorio</figcaption></figure>
+  <figure><button data-z><img src="img/idea-pasen/005-013.png" alt="Formulario de cambio de contraseña"></button><figcaption>Cambio de contraseña en el primer acceso</figcaption></figure>
+</div>
+
+<h2 id="ip3"><span class="num">3</span> Activar usuario mediante autologin</h2>
+<p>Para quien <strong>no conoce ni su usuario ni su contraseña</strong>. Sirve para activar usuario y contraseña o regenerar la contraseña si el usuario ya está activo. Lo pueden usar tutores legales y alumnado (emancipado o no).</p>
+<ol class="pasos">
+  <li>En la pantalla de inicio de Pasen (web o app iPasen) pulsa <span class="btn-ui">No tengo acceso</span>.</li>
+  <li>Indica el colectivo (tutor/a legal o alumnado) e introduce el <strong>NIF</strong>, una <strong>fecha de nacimiento</strong> (tuya o de uno de tus hijos/as) y el <strong>móvil</strong>, que debe coincidir con el que consta en Séneca.</li>
+  <li>Pulsa <span class="btn-ui">Aceptar</span>: recibirás por SMS o correo tu usuario IdEA y tu contraseña.</li>
+  <li>En el primer acceso se pedirá cambiar la contraseña.</li>
+</ol>
+<div class="dos">
+  <figure><button data-z><img src="img/idea-pasen/006-016.png" alt="Formulario de autologin con NIF, móvil y fecha de nacimiento"></button><figcaption>Formulario «No tengo acceso»</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/idea-pasen/006-018.png" alt="Mensaje: sus credenciales se han generado y enviado por SMS"></button><figcaption>Confirmación del envío de credenciales</figcaption></figure>
+</div>
+
+<h2 id="ip4"><span class="num">4</span> Acceder a Pasen con el certificado digital</h2>
+<p>Con el certificado digital instalado puedes entrar en Pasen sin conocer tu usuario ni tu contraseña.</p>
+<ol class="pasos">
+  <li>Instala el certificado digital en el navegador que vayas a usar.</li>
+  <li>En la pantalla de inicio de Pasen pulsa <span class="btn-ui">Acceso con Certificado Digital</span> y elige el certificado.</li>
+  <li>Accederás directamente y verás el alumnado que tutorizas y su centro.</li>
+</ol>
+<figure><button data-z><img src="img/idea-pasen/007-025.png" alt="Diálogo con el alumnado del tutor legal tras acceder con certificado"></button><figcaption>Acceso con certificado: alumnado a cargo</figcaption></figure>
+<div class="nota importante">Con el certificado digital <strong>no se puede recuperar la contraseña</strong>, pero sí tendrás acceso completo y podrás cambiarla si recuerdas la actual.</div>
+
+<h2 id="ip5"><span class="num">5</span> Activar el usuario del alumnado en Moodle con iPasen</h2>
+<p>Para entrar en Moodle Centros, el alumno/a debe tener activo su usuario en Séneca y haberse producido la <strong>sincronización Moodle–Séneca</strong> (normalmente nocturna, cada 24 h). Si la sincronización se detiene, las familias pueden dar de alta al alumnado en Moodle desde iPasen. También sirve para recuperar la contraseña cuando no se puede usar el autologin (alumnado sin NIF).</p>
+<p>Requisitos: tener la <strong>app iPasen</strong> instalada y acceso a ella, y que el hijo/a tenga activo su usuario IdEA en Séneca.</p>
+<ol class="pasos">
+  <li>Entra en iPasen con tu usuario y contraseña habituales.</li>
+  <li>Pulsa en <strong>Comunicaciones</strong>.</li>
+  <li>Abre el mensaje del <strong>Administrador PASEN</strong> titulado <em>«Usuarios y contraseñas del alumnado»</em>: contiene el usuario IdEA de tus hijos/as y un enlace para <strong>restablecer la contraseña</strong> y darlos de alta en Moodle Centros.</li>
+</ol>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-pasen/008-029.png" alt="Pantalla principal de iPasen con la opción Comunicaciones"></button><figcaption>iPasen · menú principal</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/idea-pasen/008-031.png" alt="Lista de comunicaciones en iPasen"></button><figcaption>Comunicaciones</figcaption></figure>
+</div>
+<figure class="peq"><button data-z><img src="img/idea-pasen/009-034.png" alt="Mensaje Usuarios y contraseñas del alumnado en iPasen"></button><figcaption>Mensaje «Usuarios y contraseñas del alumnado»</figcaption></figure>
+<div class="nota importante">Si el alumnado <strong>conoce la contraseña</strong> y puede entrar en Moodle Centros, <strong>no debe pulsar «Restablecer contraseña»</strong>: generaría una nueva y la anterior dejaría de funcionar en Pasen/iPasen y en Moodle.</div>
+<div class="nota">Las <strong>familias NO pueden acceder a Moodle Centros</strong> con su usuario IdEA. Solo se accede con usuario de alumnado o de profesorado: es una plataforma de aprendizaje, no de comunicación con las familias.</div>
+<p>La app <strong>iPasen</strong> está disponible para Android (Google Play) e iOS (App Store).</p>
+
+  </article>
+</div>
+</section>
+
+<!-- ============================ IDEA-SENECA ============================ -->
+<section class="vista" id="v-idea-seneca">
+<div class="wrap guia">
+  <aside class="indice" aria-label="Índice de la guía"><h2>Índice</h2><ol><li><a href="#is1">1. Introducción</a></li><li><a href="#is2">2. Activar credenciales (usuario)</a></li><li><a href="#is3">3. Regenerar contraseña</a></li><li><a href="#is4">4. Fichero de credenciales</a></li><li><a href="#is5">5. Altas en Moodle con iPasen</a></li></ol></aside>
+  <article>
+    <div class="cabecera-guia"><span class="tipo">Manual de usuario</span><h1>Credenciales IdEA desde Séneca</h1><div class="meta"><span>09/04/2020</span><span>Perfil: Dirección</span><span>D. G. de Formación del Profesorado e Innovación Educativa</span></div></div>
+    
+<h2 id="is1"><span class="num">1</span> Introducción</h2>
+<p>Las credenciales IdEA (usuario y clave) permiten acceder a Séneca/Pasen, MoocEdu, Moodle Centros, Blogs Averroes y otros portales. Esta guía explica cómo el <strong>equipo directivo</strong> genera, activa y regenera en Séneca las credenciales del alumnado.</p>
+<h3>Profesorado</h3>
+<table class="t">
+<tr><th>Usuario IdEA</th><th>Contraseña</th><th>Qué hacer</th></tr>
+<tr><td>Conocido</td><td>Conocida</td><td>Nada: debe entrar con los mismos datos en Moodle Centros. Si no puede, contactar con CAUCE.</td></tr>
+<tr><td>Conocido</td><td>No</td><td>Recuperarla en la pantalla inicial de Séneca (<em>¿Olvidó su contraseña?</em>) · Entrar con certificado digital · Pedir al equipo directivo que genere una nueva.</td></tr>
+</table>
+<h3>Alumnado</h3>
+<table class="t">
+<tr><th>Usuario IdEA</th><th>Contraseña</th><th>Qué hacer</th></tr>
+<tr><td>Conocido</td><td>Conocida</td><td>Nada. Si no accede a Moodle Centros, ver <a href="#is5">punto 5</a>.</td></tr>
+<tr><td>Conocido</td><td>No</td><td>Recuperarla, entrar con certificado o hacer autologin en Pasen (ver <a href="#idea-pasen">guía de Pasen/iPasen</a>) · Pedir una nueva al equipo directivo.</td></tr>
+<tr><td>No activo o no conocido</td><td>No</td><td>Autologin o certificado digital en Pasen · Pedir al centro que active usuario y contraseña · Ver <a href="#is5">punto 5</a>.</td></tr>
+</table>
+<div class="nota importante">Generar o regenerar credenciales <strong>desactiva las contraseñas anteriores</strong>. Hay que ser prudentes con las generaciones masivas.</div>
+
+<h2 id="is2"><span class="num">2</span> Activar credenciales IdEA (usuario)</h2>
+<p>Por distintos motivos (cambio de centro, etc.) algún estudiante puede no tener activo su usuario IdEA. Ruta con perfil Dirección:</p>
+<p><span class="ruta">Utilidades / Panel de control Pasen / Gestión de Usuarios Pasen / Alumnado</span></p>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-seneca/004-003.png" alt="Menú Utilidades con Gestión de usuarios Pasen, Alumnado"></button><figcaption>Menú de Séneca</figcaption></figure>
+  <ol class="pasos">
+    <li>Selecciona <strong>curso</strong> y <strong>unidad</strong>: se muestra el alumnado y si tiene usuario IdEA.</li>
+    <li>Marca al alumnado sin usuario (o a toda la unidad).</li>
+    <li>Pulsa <span class="btn-ui">Activar a los alumnos/as seleccionados</span>.</li>
+    <li>Vuelve a entrar en la pantalla para comprobar que ya tienen usuario IdEA.</li>
+  </ol>
+</div>
+<figure><button data-z><img src="img/idea-seneca/004-004.png" alt="Pantalla Alumnado del centro con un único alumno con usuario IdEA"></button><figcaption>Alumnado del centro: estado inicial</figcaption></figure>
+<figure><button data-z><img src="img/idea-seneca/005-009.png" alt="Alumnado seleccionado con las casillas marcadas"></button><figcaption>Selección del alumnado</figcaption></figure>
+<figure class="peq"><button data-z><img src="img/idea-seneca/005-011.png" alt="Botón Activar a los alumnos seleccionados"></button><figcaption>Botón «Activar a los alumnos/as seleccionados»</figcaption></figure>
+<figure><button data-z><img src="img/idea-seneca/005-007.png" alt="Alumnado del centro con todos los usuarios IdEA creados"></button><figcaption>Comprobación: usuarios IdEA creados</figcaption></figure>
+
+<h2 id="is3"><span class="num">3</span> Regenerar contraseña IdEA</h2>
+<p>Si el alumnado no tiene o no recuerda su clave, se regenera con perfil Dirección. <strong>Generar la contraseña también activa el usuario</strong>, así que normalmente este paso es suficiente.</p>
+<ol class="pasos">
+  <li>Pulsa el icono <span class="btn-ui">Documentos que se pueden pedir</span>.</li>
+  <li>Sigue la ruta <span class="ruta">Alumnado / Inscripciones / Gestión de credenciales de alumnado</span> (o busca «credenciales»).</li>
+  <li>Elige curso y unidad, y pasa a la caja de la derecha al alumnado al que regenerar la contraseña.</li>
+  <li>Pulsa <span class="btn-ui">Aceptar</span> y confirma las advertencias.</li>
+  <li>Tras unos minutos tendrás el PDF con las credenciales para descargar o imprimir.</li>
+</ol>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-seneca/006-015.png" alt="Icono Documentos que se pueden pedir"></button><figcaption>«Documentos que se pueden Pedir»</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/idea-seneca/007-020.png" alt="Buscador de documentos con la palabra credenciales"></button><figcaption>Buscador de documentos: «credenciales»</figcaption></figure>
+</div>
+<figure><button data-z><img src="img/idea-seneca/006-016.png" alt="Árbol de documentos con Gestión de credenciales de alumnado"></button><figcaption>Ruta del documento</figcaption></figure>
+<figure><button data-z><img src="img/idea-seneca/007-018.png" alt="Pantalla Credenciales del alumnado con alumna seleccionada"></button><figcaption>Selección del alumnado para regenerar la clave</figcaption></figure>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-seneca/007-021.png" alt="Advertencia: se van a generar nuevas claves"></button><figcaption>Advertencia de nuevas claves</figcaption></figure>
+  <figure class="peq"><button data-z><img src="img/idea-seneca/007-022.png" alt="Aviso: el documento se está generando"></button><figcaption>Documento en generación</figcaption></figure>
+</div>
+<figure><button data-z><img src="img/idea-seneca/008-024.png" alt="Documento PDF con usuario y contraseña de la alumna"></button><figcaption>Documento con las credenciales generadas</figcaption></figure>
+<div class="nota importante"><strong>¡Cuidado!</strong> Si alguien del grupo ya tenía credencial, este proceso crea una nueva contraseña que <strong>inhabilita la anterior</strong>. Evita repetir generaciones masivas: selecciona solo a quien haya perdido u olvidado su clave.</div>
+<div class="nota">Este proceso desde Séneca <strong>no da de alta en Moodle Centros</strong>. Para credenciales nuevas en Pasen/iPasen y Moodle se aconseja el procedimiento del <a href="#is5">punto 5</a>.</div>
+
+<h2 id="is4"><span class="num">4</span> Fichero con las credenciales IdEA solicitadas</h2>
+<p>Las credenciales ya generadas se obtienen en <strong>Documentos solicitados</strong>.</p>
+<div class="dos">
+  <figure class="peq"><button data-z><img src="img/idea-seneca/009-027.png" alt="Icono Documentos solicitados"></button><figcaption>«Documentos Solicitados»</figcaption></figure>
+  <figure><button data-z><img src="img/idea-seneca/009-028.png" alt="Listado de documentos solicitados con la gestión de credenciales"></button><figcaption>Documentos solicitados</figcaption></figure>
+</div>
+<ul class="lista">
+  <li>Se recomienda que la <strong>tutoría</strong> (o cualquier docente del equipo educativo) entregue las credenciales y compruebe el acceso a Pasen y MoocEdu.</li>
+  <li>Desde el PDF se puede copiar cada credencial en un correo o imprimirla y repartirla.</li>
+  <li>El alta en Moodle Centros desde Séneca <strong>no es inmediata</strong> (requiere sincronización). Por eso se recomienda el procedimiento de iPasen.</li>
+</ul>
+
+<h2 id="is5"><span class="num">5</span> Altas de alumnado en Moodle con iPasen por las familias</h2>
+<p>Para entrar en Moodle Centros, el alumno/a necesita su usuario activo en Séneca y la sincronización Moodle–Séneca (nocturna, cada 24 h). Cuando la sincronización está detenida, las familias pueden dar de alta al alumnado desde iPasen. También sirve para recuperar la contraseña si no se puede usar el autologin (alumnado sin NIF).</p>
+<div class="dos">
+  <ol class="pasos">
+    <li>La familia entra en <strong>iPasen</strong> con su usuario y contraseña.</li>
+    <li>Pulsa en <strong>Comunicaciones</strong>.</li>
+    <li>Abre el mensaje del Administrador PASEN <em>«Usuarios y contraseñas del alumnado»</em>, con el usuario IdEA del alumnado y el enlace para restablecer la contraseña y darlo de alta en Moodle Centros.</li>
+  </ol>
+  <figure class="peq"><button data-z><img src="img/idea-seneca/010-030.png" alt="Mensaje de iPasen con usuarios y contraseñas del alumnado"></button><figcaption>Mensaje en iPasen</figcaption></figure>
+</div>
+<div class="nota importante">Si el alumnado <strong>conoce la contraseña</strong> y puede entrar en Moodle Centros, <strong>no debe pulsar «Restablecer contraseña»</strong>: generaría una nueva y la anterior dejaría de funcionar en Pasen/iPasen y en Moodle.</div>
+<div class="nota">Las <strong>familias NO pueden acceder a Moodle Centros</strong> con su usuario IdEA. Solo se accede con usuario de alumnado o de profesorado: es una plataforma de aprendizaje, no de comunicación con las familias.</div>
+<p>Más detalle en la guía <a href="#idea-pasen">Credenciales IdEA en Pasen/iPasen</a>.</p>
+
+  </article>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/logo-junta.png" alt="Junta de Andalucía" style="height:60px;background:#fff;padding:6px;border-radius:3px;margin-bottom:.75rem">
+      <p>Recopilación de manuales de usuario de Séneca para centros educativos: permisos y licencias, programas de refuerzo del aprendizaje, seguimiento del absentismo escolar y solicitudes de proyectos de innovación educativa y de elaboración de materiales.</p>
+    </div>
+    <div>
+      <h3>Guías</h3>
+      <ul>
+        <li><a href="#permisos">Permisos y licencias (Anexo I)</a></li>
+        <li><a href="#refuerzo">Programas de Refuerzo del Aprendizaje</a></li>
+        <li><a href="#absentismo">Seguimiento del Absentismo Escolar</a></li>
+        <li><a href="#innovacion">Proyectos de Innovación Educativa</a></li>
+        <li><a href="#materiales">Proyectos de Elaboración de Materiales</a></li>
+        <li><a href="#moodle">Moodle Centros · Alumnado</a></li>
+        <li><a href="#idea-pasen">Credenciales IdEA en Pasen/iPasen</a></li>
+        <li><a href="#idea-seneca">Credenciales IdEA desde Séneca</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fuentes</h3>
+      <ul>
+        <li>Manual Solicitud de Permisos y Licencias (dic. 2023)</li>
+        <li>Manual Programas de Refuerzo del Aprendizaje (ene. 2024)</li>
+        <li>Manual Seguimiento del Absentismo Escolar (jun. 2022)</li>
+        <li>Manuales de solicitud de proyectos de Innovación y de Elaboración de Materiales (ene. 2020)</li>
+        <li>Gestión de Moodle Centros · Alumnado (abr. 2020)</li>
+        <li>Credenciales IdEA en Pasen/iPasen (oct. 2020) y desde Séneca (abr. 2020)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie-final">Contenido elaborado a partir de los manuales de usuario de Séneca · Consejería de Desarrollo Educativo y Formación Profesional</div>
+</footer>
+
+<button class="arriba" id="arriba" aria-label="Volver arriba">↑</button>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <button class="nav prev" id="prev" aria-label="Imagen anterior">‹</button>
+  <img id="visor-img" alt="">
+  <p id="visor-txt"></p>
+  <button class="nav next" id="next" aria-label="Imagen siguiente">›</button>
+</div>
+
+<script>
+const vistas={inicio:'Inicio',permisos:'Solicitud de permisos y licencias',refuerzo:'Programas de Refuerzo del Aprendizaje',absentismo:'Seguimiento del Absentismo Escolar',innovacion:'Proyectos de Innovación Educativa',materiales:'Proyectos de Elaboración de Materiales',moodle:'Moodle Centros · Alumnado','idea-pasen':'Credenciales IdEA en Pasen/iPasen','idea-seneca':'Credenciales IdEA desde Séneca'};
+const anclaVista={};
+document.querySelectorAll('.vista').forEach(v=>{const id=v.id.slice(2);v.querySelectorAll('[id]').forEach(e=>anclaVista[e.id]=id)});
+let vistaActual=null;
+
+function mostrar(){
+  const h=decodeURIComponent(location.hash.slice(1))||'inicio';
+  const v=vistas[h]?h:(anclaVista[h]||'inicio');
+  if(v!==vistaActual){
+    document.querySelectorAll('.vista').forEach(s=>s.classList.toggle('activa',s.id==='v-'+v));
+    document.querySelectorAll('nav.principal a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    document.getElementById('migas').innerHTML=v==='inicio'?'Inicio':'<a href="#inicio">Inicio</a> › Guías › '+vistas[v];
+    document.title=(v==='inicio'?'':vistas[v]+' · ')+'Guías Séneca para centros educativos';
+    vistaActual=v; limpiarMarcas();
+  }
+  if(vistas[h]) window.scrollTo(0,0);
+  else { const t=document.getElementById(h); if(t) requestAnimationFrame(()=>t.scrollIntoView()); }
+}
+window.addEventListener('hashchange',mostrar); mostrar();
+addEventListener('load',()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&!vistas[t.id])t.scrollIntoView()});
+
+/* Índice activo */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  const a=document.querySelectorAll('aside.indice a');a.forEach(x=>x.classList.toggle('activo',x.getAttribute('href')==='#'+e.target.id));
+}}),{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('article h2[id],article h3[id]').forEach(h=>obs.observe(h));
+
+/* Volver arriba */
+const arriba=document.getElementById('arriba');
+addEventListener('scroll',()=>arriba.classList.toggle('ver',scrollY>600));
+arriba.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* Visor de imágenes */
+const visor=document.getElementById('visor'),vImg=document.getElementById('visor-img'),vTxt=document.getElementById('visor-txt');
+let lista=[],pos=0;
+function abrir(i){pos=(i+lista.length)%lista.length;const f=lista[pos];vImg.src=f.querySelector('img').src;vImg.alt=f.querySelector('img').alt;vTxt.textContent=f.querySelector('figcaption').textContent;visor.classList.add('abierto');document.getElementById('cerrar').focus()}
+document.querySelectorAll('figure button[data-z]').forEach(b=>b.addEventListener('click',()=>{
+  lista=[...document.querySelectorAll('.vista.activa figure')];abrir(lista.indexOf(b.closest('figure')));
+}));
+document.getElementById('cerrar').onclick=()=>visor.classList.remove('abierto');
+document.getElementById('prev').onclick=()=>abrir(pos-1);
+document.getElementById('next').onclick=()=>abrir(pos+1);
+visor.addEventListener('click',e=>{if(e.target===visor)visor.classList.remove('abierto')});
+addEventListener('keydown',e=>{if(!visor.classList.contains('abierto'))return;if(e.key==='Escape')visor.classList.remove('abierto');if(e.key==='ArrowLeft')abrir(pos-1);if(e.key==='ArrowRight')abrir(pos+1)});
+
+/* Buscador: busca en las guías y resalta */
+function limpiarMarcas(){document.querySelectorAll('mark').forEach(m=>m.replaceWith(m.textContent));document.querySelectorAll('article').forEach(a=>a.normalize());document.getElementById('sinres').style.display='none'}
+function buscar(e){
+  e.preventDefault();const q=document.getElementById('q').value.trim();if(!q)return false;
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const guias=Object.keys(vistas).filter(x=>document.querySelector('#v-'+x+' article'));const orden=guias.includes(vistaActual)?[vistaActual,...guias.filter(x=>x!==vistaActual)]:guias;
+  const destino=orden.find(v=>norm(document.querySelector('#v-'+v+' article').textContent).includes(norm(q)));
+  if(!destino){limpiarMarcas();document.getElementById('sinres').style.display='block';return false}
+  location.hash=destino;mostrar();limpiarMarcas();
+  const art=document.querySelector('#v-'+destino+' article'),nq=norm(q),marcas=[];
+  const w=document.createTreeWalker(art,NodeFilter.SHOW_TEXT);const nodos=[];while(w.nextNode())nodos.push(w.currentNode);
+  nodos.forEach(n=>{const t=n.textContent,i=norm(t).indexOf(nq);if(i<0)return;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);const m=document.createElement('mark');r.surroundContents(m);marcas.push(m)});
+  if(marcas[0])marcas[0].scrollIntoView({block:'center'});
+  return false;
+}
+
+</script>
+</body>
+</html>
