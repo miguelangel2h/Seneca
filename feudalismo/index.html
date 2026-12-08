@@ -60,14 +60,15 @@ svg text{font-family:Nunito,sans-serif;font-weight:800}
 /* flashcards */
 .alt-band{background:var(--card)}
 .fc-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.flip{perspective:1200px;height:300px;border:0;background:none;padding:0;width:100%;text-align:center}
-.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
-.flip.on .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;border:4px solid var(--gold)}
+.flip{display:block;height:300px;width:100%;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.inner{position:relative;width:100%;height:100%}
+.face{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;border:4px solid var(--gold);animation:pop .25s ease}
+.flip .back,.flip.on .front{display:none}.flip.on .back{display:flex}
+@keyframes pop{from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:none}}
 .front{background:var(--lapisF);color:#fff}
 .front strong{font-family:"Alegreya SC",serif;font-size:clamp(30px,5vw,46px);line-height:1.1}
 .front small{opacity:.8;margin-top:14px;font-size:14px}
-.back{background:var(--bg);color:var(--ink);transform:rotateY(180deg);font-size:19px}
+.back{background:var(--bg);color:var(--ink);font-size:19px}
 .back em{display:block;font-style:normal;color:var(--verm);font-weight:800;font-size:14px;margin-bottom:8px}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
 .btn{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--lapis);background:var(--bg);color:var(--lapis);font-weight:800}
@@ -99,7 +100,7 @@ svg text{font-family:Nunito,sans-serif;font-weight:800}
 .bestiary strong{color:var(--verm);display:block;font-size:17px}
 footer{background:var(--lapisF);color:#dfe6ff;font-size:14px;text-align:center;padding:22px 16px}
 @media(max-width:860px){.hero .wrap,.topic,.fc-wrap{grid-template-columns:minmax(0,1fr)}.topic:nth-of-type(even) .fig{order:0}.two{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.inner{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.face{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -408,9 +409,9 @@ footer{background:var(--lapisF);color:#dfe6ff;font-size:14px;text-align:center;p
 
 <section class="band alt-band" id="tarjetas"><div class="wrap fc-wrap">
  <div>
-  <button class="flip" id="card" aria-live="polite" aria-label="Tarjeta: pulsa para girar">
-   <div class="inner"><div class="face front"><strong id="fT"></strong><small>Pulsa o toca para ver la definición</small></div><div class="face back"><em id="fC"></em><span id="fD"></span></div></div>
-  </button>
+  <div class="flip" id="card" role="button" tabindex="0" aria-live="polite" aria-label="Tarjeta: pulsa para girar">
+   <div class="inner"><div class="face front"><strong id="fT">Feudalismo</strong><small>Pulsa o toca para ver la definición</small></div><div class="face back"><em id="fC"></em><span id="fD"></span></div></div>
+  </div>
   <div class="ctrl">
    <button class="btn" id="prev">← Anterior</button>
    <button class="btn red" id="again">Repasar otra vez</button>
@@ -431,7 +432,8 @@ footer{background:var(--lapisF);color:#dfe6ff;font-size:14px;text-align:center;p
 <section class="band" id="test"><div class="wrap">
  <h2 style="text-align:center">3 · Test final</h2>
  <p style="text-align:center;color:var(--soft);margin-top:0">20 preguntas al azar. Cada vez que empiezas salen otras.</p>
- <div class="quiz" id="quiz" aria-live="polite"></div>
+ <div class="quiz" id="quiz" aria-live="polite"><h3>¿Preparado para el test?</h3><p>Responderás <strong>20 preguntas</strong> de tipo test sobre todo el tema. Después de cada respuesta verás si has acertado y por qué.</p><button class="btn fill" id="go">Empezar el test</button></div>
+ <noscript><p style="text-align:center">Para hacer el test y usar las tarjetas hay que activar JavaScript en el navegador.</p></noscript>
 </div></section>
 </main>
 
@@ -452,6 +454,8 @@ wheel.innerHTML=months.map((m,i)=>{const a0=i*Math.PI/6,a1=(i+1)*Math.PI/6,am=(a
  <text x="${ux}" y="${uy+4}" text-anchor="middle" font-size="9.5" fill="#fff">${words.slice(half).join(' ')}</text>`}).join('')+
  `<circle cx="200" cy="200" r="${r-4}" fill="#fff"/><text x="200" y="192" text-anchor="middle" font-size="16" fill="#1d3a8f">Calendario</text><text x="200" y="212" text-anchor="middle" font-size="16" fill="#1d3a8f">agrícola</text>`;
 
+}
+{
 /* ---------- flashcards ---------- */
 const CARDS=[
 ["Origen","Feudalismo","Forma de organizar la sociedad, la economía y el gobierno basada en relaciones de dependencia (vasallaje y servidumbre). Se extendió por Europa desde el siglo X."],
@@ -506,7 +510,7 @@ function show(){card.classList.remove('on');
  const c=CARDS[deck[pos]];$('fT').textContent=c[1];$('fC').textContent=c[0]+' · '+c[1];$('fD').textContent=c[2]}
 $('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);build()});
-card.addEventListener('click',()=>{if(deck.length)card.classList.toggle('on')});
+const flip=()=>{if(deck.length)card.classList.toggle('on')};card.addEventListener('click',flip);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
 $('next').onclick=()=>{if(deck.length){pos=(pos+1)%deck.length;show()}};
 $('prev').onclick=()=>{if(deck.length){pos=(pos-1+deck.length)%deck.length;show()}};
 $('know').onclick=()=>{if(!deck.length)return;store[deck[pos]]=1;save();build(true)};
@@ -517,6 +521,9 @@ document.addEventListener('keydown',e=>{const r=$('tarjetas').getBoundingClientR
  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();});
 build();
 
+}
+{
+const $=id=>document.getElementById(id);
 /* ---------- test ---------- */
 const QS=[
 ["¿Qué pueblos invadieron Europa en los siglos IX y X?",["Normandos, musulmanes y magiares","Romanos, griegos y fenicios","Visigodos, francos y suevos","Turcos, mongoles y persas"],"Son las «segundas invasiones»: normandos por el norte, musulmanes por el sur y magiares por el este."],
