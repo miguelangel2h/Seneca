@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso: la Europa feudal</title>
+<meta name="claude:search" content="Web de repaso de Geografía e Historia de 2º de ESO sobre la Europa feudal: invasiones, vasallaje, sociedad estamental, el feudo, nobles y caballeros, el castillo, los campesinos, la Iglesia y las cruzadas. Tiene resúmenes ilustrados con dibujos propios, tarjetas para memorizar que se giran y un test tipo examen con puntuación. Estilo de manuscrito medieval iluminado en azul lapislázuli, bermellón y oro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: alegre y claro, para alumnado de 12-13 años; frases cortas, mucho dibujo.
+   IDEA: un manuscrito iluminado medieval: capitulares, marcos de oro, lapislázuli y bermellón.
+   PICTURE: escena del feudo (castillo, aldea, campos) arriba; cada resumen con su propio dibujo rotulado.
+   COLOUR and TYPE: blanco + azul lapislázuli dominante, oro de apoyo, bermellón como acento. Alegreya SC para títulos, Nunito para leer.
+   LAYOUT: cabecera con escena, barra de secciones, resúmenes en tarjetas texto+dibujo, luego tarjetas de memoria y test. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1430);--ink:light-dark(#17203d,#eef1fb);--soft:light-dark(#4a5578,#b8c1e0);
+ --lapis:light-dark(#1d3a8f,#7d9cf0);--lapisF:#1d3a8f;--gold:#d9a521;--verm:light-dark(#c3311c,#ff7a62);
+ --card:light-dark(#f2f5fc,#172048);--line:light-dark(#d5dcef,#2b3768);--ok:light-dark(#1f7a3d,#6fdc94);--okbg:light-dark(#e4f5ea,#143a24);--kobg:light-dark(#fde8e4,#47190f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* cabecera */
+.hero{background:var(--lapisF);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p{font-size:18px;max-width:34em;color:#dfe6ff}
+.tag{display:inline-block;background:var(--gold);color:#1b1505;font-weight:800;border-radius:6px;padding:2px 10px;font-size:14px;margin-bottom:14px}
+.hero h1 span{display:block;color:#ffd659;font-size:.62em;margin-top:.25em}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 clamp(24px,4vw,56px)}
+.go a{background:#fff;color:var(--lapisF);text-decoration:none;font-weight:800;padding:11px 18px;border-radius:10px;min-height:44px}
+.go a.alt{background:#c3311c;color:#fff}
+.scene{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;border:4px solid var(--gold);border-bottom:0}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--gold)}
+nav.bar .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:9px 12px;border-radius:8px}
+nav.bar a:hover{background:var(--card)}
+/* resúmenes */
+.topic{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:clamp(22px,3vw,36px) 0;border-top:1px solid var(--line);align-items:start}
+.topic:nth-of-type(even) .fig{order:-1}
+.q{color:var(--verm);font-weight:800;margin:0 0 6px;font-size:15px}
+.topic h3+p::first-letter{font-family:"Alegreya SC",serif;float:left;font-size:3.1em;line-height:.9;padding:4px 8px 0 0;color:var(--verm)}
+.topic ul{padding-left:1.2em;margin:.4em 0}.topic li{margin:.25em 0}
+b{color:var(--lapis)}
+.key{background:var(--card);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:12px;font-size:16px}
+.fig{background:#fbf8f0;border:3px solid var(--gold);border-radius:14px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;color:#4a5578;padding:6px 4px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.mini{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15.5px}
+.mini h4{margin:0 0 4px;font-size:16px;color:var(--verm)}
+.mini ul{margin:0;padding-left:1.1em}
+svg text{font-family:Nunito,sans-serif;font-weight:800}
+/* flashcards */
+.alt-band{background:var(--card)}
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.flip{perspective:1200px;height:300px;border:0;background:none;padding:0;width:100%;text-align:center}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;border:4px solid var(--gold)}
+.front{background:var(--lapisF);color:#fff}
+.front strong{font-family:"Alegreya SC",serif;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.front small{opacity:.8;margin-top:14px;font-size:14px}
+.back{background:var(--bg);color:var(--ink);transform:rotateY(180deg);font-size:19px}
+.back em{display:block;font-style:normal;color:var(--verm);font-weight:800;font-size:14px;margin-bottom:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--lapis);background:var(--bg);color:var(--lapis);font-weight:800}
+.btn.fill{background:var(--lapis);color:var(--bg)}
+.btn.red{border-color:var(--verm);color:var(--verm)}
+.btn.grn{border-color:var(--ok);color:var(--ok)}
+.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 12px;font-size:14px;font-weight:700;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--lapis);color:var(--bg);border-color:var(--lapis)}
+/* test */
+.quiz{max-width:780px;margin:0 auto;background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.qhead{display:flex;justify-content:space-between;font-weight:800;color:var(--soft);font-size:15px}
+.qtext{font-size:21px;font-weight:800;margin:10px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;display:flex;gap:12px;align-items:center}
+.opts button:hover:not(:disabled){border-color:var(--lapis)}
+.opts button span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lapis);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px}
+.opts button.ok{border-color:var(--ok);background:var(--okbg)}
+.opts button.ko{border-color:var(--verm);background:var(--kobg)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:16px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg)}.fb.bad{background:var(--kobg)}
+.score{font-family:"Alegreya SC",serif;font-size:clamp(48px,10vw,80px);color:var(--lapis);line-height:1;margin:8px 0}
+.review li{margin:.5em 0}
+.bestiary{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.bestiary div{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.bestiary strong{color:var(--verm);display:block;font-size:17px}
+footer{background:var(--lapisF);color:#dfe6ff;font-size:14px;text-align:center;padding:22px 16px}
+@media(max-width:860px){.hero .wrap,.topic,.fc-wrap{grid-template-columns:minmax(0,1fr)}.topic:nth-of-type(even) .fig{order:0}.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <div class="tag">Geografía e Historia · 2º ESO · Tema 3</div>
+   <h1>Guerrear, orar o cultivar la tierra <span>La Europa feudal</span></h1>
+   <p>Repasa el tema en tres pasos: lee los <strong>resúmenes</strong> con sus dibujos, practica con las <strong>tarjetas</strong> y demuestra lo que sabes en el <strong>test</strong>.</p>
+   <div class="go"><a href="#resumenes">1 · Resúmenes</a><a href="#tarjetas">2 · Tarjetas</a><a class="alt" href="#test">3 · Test final</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 640 330" role="img" aria-label="Dibujo de un feudo: castillo en la colina, aldea con iglesia, campos y río">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6ff"/><stop offset="1" stop-color="#e6efff"/></linearGradient>
+   <g id="house"><path d="M0 18 L16 4 L32 18Z" fill="#7a4a24"/><rect x="3" y="18" width="26" height="18" fill="#f1e3cc"/><rect x="12" y="25" width="7" height="11" fill="#5b3a1e"/></g>
+   <g id="tree"><rect x="-2" y="10" width="4" height="10" fill="#6b4a2a"/><circle r="11" cy="4" fill="#2f7a3a"/><circle r="7" cx="-3" cy="0" fill="#3f9a4a"/></g></defs>
+   <rect width="640" height="330" fill="url(#sky)"/>
+   <circle cx="560" cy="58" r="26" fill="#ffd659"/>
+   <path d="M0 175 Q120 110 260 150 T520 120 T640 140 V330 H0Z" fill="#6aa84f"/>
+   <path d="M330 150 Q380 70 470 80 Q540 90 560 150Z" fill="#4f8f3a"/>
+   <!-- castillo -->
+   <g transform="translate(395 38)">
+    <rect x="10" y="40" width="130" height="58" fill="#b9b2a6"/><rect x="10" y="40" width="130" height="10" fill="#cfc8bc"/>
+    <g fill="#b9b2a6"><rect x="10" y="32" width="10" height="10"/><rect x="34" y="32" width="10" height="10"/><rect x="58" y="32" width="10" height="10"/><rect x="82" y="32" width="10" height="10"/><rect x="106" y="32" width="10" height="10"/><rect x="130" y="32" width="10" height="10"/></g>
+    <rect x="0" y="22" width="30" height="76" fill="#a59d90"/><rect x="120" y="22" width="30" height="76" fill="#a59d90"/>
+    <path d="M-4 22 L15 0 L34 22Z M116 22 L135 0 L154 22Z" fill="#c3311c"/>
+    <rect x="56" y="4" width="38" height="94" fill="#968e82"/><path d="M52 4 L75 -24 L98 4Z" fill="#1d3a8f"/>
+    <line x1="75" y1="-24" x2="75" y2="-44" stroke="#3b3b3b" stroke-width="2"/><path d="M75 -44 L98 -38 L75 -32Z" fill="#d9a521"/>
+    <rect x="66" y="22" width="6" height="12" fill="#3b3326"/><rect x="78" y="22" width="6" height="12" fill="#3b3326"/>
+    <path d="M62 98 V76 Q75 62 88 76 V98Z" fill="#4a3a26"/>
+   </g>
+   <!-- campos -->
+   <g><path d="M0 205 L210 180 L250 235 L0 265Z" fill="#e6c25a"/><path d="M0 265 L250 235 L280 280 L0 310Z" fill="#9cc65a"/><path d="M0 205 L210 180 L215 187 L0 213Z" fill="#d4ae46"/>
+   <path d="M40 238 L230 214 M30 252 L240 226" stroke="#c9a23e" stroke-width="2"/></g>
+   <!-- río -->
+   <path d="M640 200 Q520 210 470 250 T300 330 H360 Q420 280 500 262 T640 236Z" fill="#3f7fd6"/>
+   <path d="M410 284 Q440 262 470 272" stroke="#8b6b4a" stroke-width="9" fill="none"/>
+   <!-- aldea -->
+   <use href="#house" x="280" y="210"/><use href="#house" x="318" y="222"/><use href="#house" x="250" y="250"/><use href="#house" x="292" y="262"/>
+   <g transform="translate(355 180)"><rect x="0" y="20" width="34" height="40" fill="#e9dcc4"/><rect x="34" y="0" width="16" height="60" fill="#ddd0b6"/><path d="M32 0 L42 -16 L52 0Z" fill="#7a4a24"/><path d="M-2 20 L17 6 L36 20Z" fill="#7a4a24"/><rect x="40" y="10" width="4" height="8" fill="#5b3a1e"/></g>
+   <use href="#tree" x="230" y="200"/><use href="#tree" x="560" y="170"/><use href="#tree" x="600" y="185"/><use href="#tree" x="120" y="150"/><use href="#tree" x="140" y="158"/>
+   <!-- campesino arando -->
+   <g transform="translate(80 270)"><ellipse cx="18" cy="14" rx="20" ry="9" fill="#7a5a3a"/><rect x="-2" y="18" width="4" height="10" fill="#5b3a1e"/><rect x="34" y="18" width="4" height="10" fill="#5b3a1e"/><circle cx="40" cy="8" r="6" fill="#7a5a3a"/><line x1="-2" y1="12" x2="-24" y2="20" stroke="#5b3a1e" stroke-width="3"/><circle cx="-30" cy="2" r="5" fill="#f0c9a0"/><rect x="-35" y="7" width="10" height="16" rx="3" fill="#2a5aa8"/></g>
+  </svg>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Secciones"><div class="scroll">
+ <a href="#origen">Origen</a><a href="#vasallaje">Vasallaje</a><a href="#estamentos">Estamentos</a><a href="#feudo">El feudo</a><a href="#nobles">Nobles</a><a href="#castillo">Castillo</a><a href="#campesinos">Campesinos</a><a href="#iglesia">Iglesia</a><a href="#bestiarios">Bestiarios</a><a href="#tarjetas">Tarjetas</a><a href="#test">Test</a>
+</div></nav>
+
+<main>
+<section class="band" id="resumenes"><div class="wrap">
+ <h2>1 · Resúmenes del tema</h2>
+ <p style="color:var(--soft);margin-top:0">Lee cada bloque y fíjate en el dibujo. Las palabras en azul son las que más caen en el examen.</p>
+
+ <article class="topic" id="origen">
+  <div>
+   <p class="q">¿Por qué se implantó el feudalismo en Europa?</p>
+   <h3>Una época de inseguridad</h3>
+   <p>Entre los siglos IX y X el <b>Imperio carolingio</b> se dividió en varios reinos y los reyes se debilitaron peleando entre sí. Además llegaron nuevas <b>invasiones</b> que saquearon aldeas, cortaron caminos y asustaron a la población:</p>
+   <ul>
+    <li><b>Normandos</b> (vikingos), desde el norte (Escandinavia). Se instalaron en Irlanda, Inglaterra, Francia e Italia.</li>
+    <li><b>Musulmanes</b>, desde el sur. Dominaban casi toda la Península Ibérica y atacaban los puertos.</li>
+    <li><b>Magiares</b>, desde el este. Acabaron asentándose en <b>Hungría</b>.</li>
+   </ul>
+   <p>Los reyes no tenían dinero ni ejército para defender todo su territorio. Por eso <b>cedieron poder y tierras a los nobles</b>, que crearon ejércitos privados. Los nobles se convirtieron en <b>señores feudales</b> y los campesinos acudieron a ellos buscando protección.</p>
+   <div class="key">Idea clave: <strong>inseguridad + reyes débiles = feudalismo</strong> (a partir del siglo X).</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 300" role="img" aria-label="Mapa esquemático: normandos llegan del norte, magiares del este y musulmanes del sur">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker></defs>
+    <rect width="400" height="300" fill="#bcd6f5" rx="8"/>
+    <path d="M60 150 Q70 100 120 95 Q150 70 200 80 Q260 70 300 100 Q340 120 330 170 Q320 210 270 215 Q220 240 170 225 Q110 230 85 205 Q50 185 60 150Z" fill="#efe3c2" stroke="#b49a5a" stroke-width="2"/>
+    <path d="M150 20 Q200 10 230 40 Q215 60 190 55 Q160 50 150 20Z" fill="#efe3c2" stroke="#b49a5a" stroke-width="2"/>
+    <path d="M40 255 Q200 235 360 262 V300 H40Z" fill="#efe3c2" stroke="#b49a5a" stroke-width="2"/>
+    <text x="195" y="158" text-anchor="middle" font-size="15" fill="#1d3a8f">Reinos cristianos</text>
+    <text x="195" y="176" text-anchor="middle" font-size="12" fill="#4a5578">(antiguo Imperio carolingio)</text>
+    <path d="M190 58 Q180 90 175 125" stroke="#6b3fa0" stroke-width="5" fill="none" marker-end="url(#ar)"/>
+    <path d="M385 140 Q340 145 300 150" stroke="#d9a521" stroke-width="5" fill="none" marker-end="url(#ar)"/>
+    <path d="M150 262 Q150 240 160 212" stroke="#1f7a3d" stroke-width="5" fill="none" marker-end="url(#ar)"/>
+    <text x="242" y="30" font-size="15" fill="#6b3fa0">Normandos</text><text x="242" y="46" font-size="11" fill="#4a5578">Escandinavia</text>
+    <text x="330" y="118" font-size="15" fill="#8a6500">Magiares</text>
+    <text x="200" y="285" font-size="15" fill="#1f7a3d">Musulmanes</text>
+    <text x="16" y="70" font-size="12" fill="#1d3a8f">Océano Atlántico</text>
+   </svg>
+   <figcaption>Las segundas invasiones (siglos IX y X). El Imperio bizantino, más fuerte y lejano, apenas las sufrió.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="vasallaje">
+  <div>
+   <p class="q">¿Qué relaciones unían a las personas?</p>
+   <h3>El vasallaje y la servidumbre</h3>
+   <p>El <b>vasallaje</b> era un <b>pacto de fidelidad</b> entre nobles. El de rango superior (<b>señor</b>) daba protección y un <b>feudo</b> (tierras) al de rango inferior (<b>vasallo</b>). Un vasallo podía tener, a su vez, sus propios vasallos. Con el tiempo, los feudos pasaron en <b>herencia</b> a los hijos.</p>
+   <div class="two">
+    <div class="mini"><h4>Homenaje</h4>El vasallo, de rodillas, ponía sus manos entre las del señor y le prometía <b>fidelidad, consejo y ayuda militar</b>.</div>
+    <div class="mini"><h4>Investidura</h4>El señor entregaba al vasallo el <b>feudo</b> para que lo gobernara y lo explotara.</div>
+   </div>
+   <p style="margin-top:12px">La <b>servidumbre</b> era distinta: los <b>campesinos</b> se ponían bajo la protección de un noble, recibían tierra para cultivar, pero <b>perdían su libertad</b> y se convertían en <b>siervos</b>: debían darle parte de la cosecha y obedecer su justicia.</p>
+   <div class="key">Vasallo = noble, libre, pacto entre iguales en rango social. Siervo = campesino sin libertad.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 300" role="img" aria-label="Pirámide del vasallaje: rey, grandes señores, señores y simples vasallos">
+    <path d="M200 20 L380 270 H20Z" fill="none"/>
+    <rect x="150" y="20" width="100" height="40" rx="6" fill="#d9a521"/><text x="200" y="46" text-anchor="middle" font-size="16" fill="#1b1505">El rey</text>
+    <rect x="105" y="78" width="190" height="40" rx="6" fill="#6b3fa0"/><text x="200" y="98" text-anchor="middle" font-size="14" fill="#fff">Grandes señores</text><text x="200" y="112" text-anchor="middle" font-size="11" fill="#e8dcff">duques y condes</text>
+    <rect x="60" y="136" width="280" height="40" rx="6" fill="#c3311c"/><text x="200" y="162" text-anchor="middle" font-size="15" fill="#fff">Señores</text>
+    <rect x="15" y="194" width="370" height="40" rx="6" fill="#1d3a8f"/><text x="200" y="220" text-anchor="middle" font-size="15" fill="#fff">Simples vasallos</text>
+    <g stroke-width="3" fill="none"><path d="M18 60 V250" stroke="#1d3a8f" marker-end="url(#ar)"/><path d="M382 250 V60" stroke="#c3311c" marker-end="url(#ar)"/></g>
+    <text x="24" y="270" font-size="12" fill="#1d3a8f">↓ protege y da un feudo</text>
+    <text x="376" y="290" text-anchor="end" font-size="12" fill="#c3311c">↑ sirve y aconseja</text>
+   </svg>
+   <figcaption>Cada uno era vasallo del de arriba y señor del de abajo.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="estamentos">
+  <div>
+   <p class="q">¿A quién beneficiaba la sociedad estamental?</p>
+   <h3>Una sociedad profundamente desigual</h3>
+   <p>La sociedad se dividía en <b>estamentos</b> u órdenes: grupos <b>cerrados</b> a los que se pertenecía <b>por nacimiento y para toda la vida</b>. Casi no había movilidad social. Eran tres: los que <b>guerreaban</b> (nobleza), los que <b>oraban</b> (clero) y los que <b>trabajaban</b> (campesinos y artesanos).</p>
+   <div class="two">
+    <div class="mini"><h4>Privilegiados: nobleza y clero</h4><ul><li>Eran una minoría.</li><li>Tenían la mayor parte de las tierras.</li><li>No trabajaban: vivían de rentas.</li><li><b>No pagaban impuestos</b>.</li><li>Ocupaban los altos cargos.</li></ul></div>
+    <div class="mini"><h4>No privilegiados</h4><ul><li><b>Campesinos</b> (la inmensa mayoría) y <b>artesanos</b>.</li><li>Trabajaban y mantenían a los otros dos.</li><li>Pocos derechos y muchos impuestos.</li></ul></div>
+   </div>
+   <p style="margin-top:12px">Arriba de todo estaba el <b>rey</b>, <b>primus inter pares</b> («el primero entre iguales»). Tenía <b>carácter sagrado</b> (elegido por Dios) y su reino era su <b>patrimonio personal</b>. Gobernaba con la gran nobleza y los obispos, aconsejado por la <b>Curia</b> o Consejo Real. Sus funciones: dirigir la guerra (los vasallos acudían con sus <b>mesnadas</b>), cobrar impuestos y ser juez supremo.</p>
+   <div class="key">Atributos del rey: <strong>corona</strong> (poder supremo), <strong>cetro</strong> (origen divino), <strong>espada</strong> (fuerza militar), <strong>mano de la justicia</strong>, <strong>manto</strong> y <strong>anillo</strong>.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 320" role="img" aria-label="Pirámide de la sociedad estamental">
+    <path d="M200 14 L252 80 H148Z" fill="#d9a521"/><text x="200" y="68" text-anchor="middle" font-size="14" fill="#1b1505">Rey</text>
+    <path d="M144 86 H256 L318 166 H82Z" fill="#6b3fa0"/><text x="160" y="140" text-anchor="middle" font-size="14" fill="#fff">Nobleza</text><text x="244" y="140" text-anchor="middle" font-size="14" fill="#fff">Clero</text><line x1="200" y1="92" x2="200" y2="160" stroke="#fff" stroke-width="2"/>
+    <path d="M78 172 H322 L392 262 H8Z" fill="#1d3a8f"/><text x="200" y="215" text-anchor="middle" font-size="15" fill="#fff">Campesinos y artesanos</text><text x="200" y="236" text-anchor="middle" font-size="12" fill="#cfdcff">la gran mayoría</text>
+    <text x="60" y="120" text-anchor="middle" font-size="13" fill="#6b3fa0">Privilegiados</text>
+    <text x="200" y="290" text-anchor="middle" font-size="13" fill="#1d3a8f">No privilegiados</text>
+    <text x="200" y="312" text-anchor="middle" font-size="12" fill="#4a5578">«unos rezan, otros combaten, otros trabajan»</text>
+   </svg>
+   <figcaption>Adalberón, obispo de Laon (siglo XI), describió así los tres órdenes.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="feudo">
+  <div>
+   <p class="q">¿Cómo se organizaba un feudo?</p>
+   <h3>El feudo y sus campesinos</h3>
+   <p>El feudo era tierra entregada a un vasallo. No era propiedad privada sino <b>vinculada</b>: <b>no se podía vender</b>, pero el señor sacaba beneficio y la dejaba en herencia. Tenía dos partes:</p>
+   <ul>
+    <li><b>Reserva señorial</b> (dominio): las mejores tierras, explotadas directamente por el señor. Allí estaba el <b>castillo</b>.</li>
+    <li><b>Mansos</b>: parcelas que el señor daba a siervos o campesinos libres a cambio de <b>rentas</b>.</li>
+   </ul>
+   <p>También había <b>alodios</b> (tierras de campesinos libres), bosques y prados comunales.</p>
+   <div class="two">
+    <div class="mini"><h4>Señor feudal</h4><b>Debe:</b> proteger, dar sustento en hambrunas, semillas y aperos.<br><b>Puede:</b> imponer normas, juzgar, multar, crear impuestos y peajes (señorío <b>territorial</b> y <b>jurisdiccional</b>).</div>
+    <div class="mini"><h4>Siervo</h4><b>Debe:</b> trabajar gratis en la reserva (<b>prestaciones personales</b>), dar parte de la cosecha, las <b>primicias</b> y pagar por usar horno, molino o herrería (<b>monopolios</b>).<br><b>Puede:</b> cultivar su parcela y tener casa.</div>
+   </div>
+   <div class="key"><b>Campesino libre</b>: dueño de su tierra (alodio), puede casarse, irse o cambiar de oficio. <b>Siervo</b>: no puede irse, casarse ni heredar sin permiso del señor.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 330" role="img" aria-label="Plano de un feudo con sus partes rotuladas">
+    <rect width="400" height="330" rx="8" fill="#a9d18e"/>
+    <path d="M0 30 Q100 10 200 30 Q300 50 400 20 V0 H0Z" fill="#2f6b34"/><text x="200" y="22" text-anchor="middle" font-size="12" fill="#fff">Bosque del señor</text>
+    <path d="M250 60 Q200 120 230 170 Q260 220 180 260 Q120 290 110 330" stroke="#3f7fd6" stroke-width="16" fill="none"/>
+    <g transform="translate(300 40)"><rect x="0" y="18" width="70" height="44" fill="#a59d90"/><rect x="25" y="0" width="20" height="62" fill="#8d857a"/><rect x="-6" y="10" width="14" height="52" fill="#8d857a"/><rect x="62" y="10" width="14" height="52" fill="#8d857a"/></g>
+    <text x="335" y="118" text-anchor="middle" font-size="12" fill="#1b1505">Castillo</text>
+    <g fill="#e6c25a"><rect x="270" y="135" width="40" height="60"/><rect x="315" y="135" width="40" height="60" fill="#d4ae46"/><rect x="360" y="135" width="34" height="60"/></g>
+    <rect x="266" y="200" width="130" height="20" rx="4" fill="#fff"/><text x="331" y="214" text-anchor="middle" font-size="12" fill="#c3311c">Reserva señorial</text>
+    <ellipse cx="120" cy="80" rx="80" ry="38" fill="#7fbf5a"/><text x="120" y="78" text-anchor="middle" font-size="12" fill="#1b1505">Prados comunales</text><text x="120" y="93" text-anchor="middle" font-size="10" fill="#1b1505">(pastoreo)</text>
+    <g><rect x="10" y="140" width="60" height="36" fill="#e6c25a"/><rect x="72" y="140" width="50" height="36" fill="#c9de7a"/><rect x="124" y="140" width="56" height="36" fill="#d4ae46"/><rect x="10" y="178" width="80" height="34" fill="#9cc65a"/><rect x="92" y="178" width="88" height="34" fill="#e6c25a"/></g>
+    <rect x="40" y="216" width="112" height="20" rx="4" fill="#fff"/><text x="96" y="230" text-anchor="middle" font-size="12" fill="#1d3a8f">Mansos y alodios</text>
+    <use href="#house" x="210" y="262"/><use href="#house" x="246" y="274"/><use href="#house" x="282" y="262"/><use href="#house" x="318" y="278"/>
+    <g transform="translate(166 274)"><rect x="0" y="12" width="26" height="28" fill="#e9dcc4"/><rect x="26" y="0" width="12" height="40" fill="#ddd0b6"/><path d="M24 0 L32 -12 L40 0Z" fill="#7a4a24"/></g>
+    <text x="300" y="322" text-anchor="middle" font-size="12" fill="#1b1505">Aldea</text><text x="185" y="322" text-anchor="middle" font-size="12" fill="#1b1505">Iglesia</text>
+    <g transform="translate(212 150)"><rect width="26" height="22" fill="#b5523b"/><circle cx="-4" cy="12" r="10" fill="none" stroke="#6b4a2a" stroke-width="3"/></g>
+    <text x="225" y="138" text-anchor="middle" font-size="11" fill="#1b1505">Molino</text>
+    <rect x="160" y="226" width="50" height="10" rx="4" fill="#8b6b4a" transform="rotate(-30 185 231)"/><text x="112" y="250" text-anchor="middle" font-size="10" fill="#1b1505">Puente con peaje</text>
+   </svg>
+   <figcaption>Molino, horno y puente: el señor cobraba por usarlos.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="nobles">
+  <div>
+   <p class="q">¿Cómo vivían los nobles?</p>
+   <h3>Nobles, caballeros y damas</h3>
+   <p>La nobleza (duques, marqueses, condes, barones) debía <b>proteger militarmente</b> a la sociedad. Su actividad principal era <b>entrenarse para el combate</b> en <b>justas y torneos</b>. Su rutina: inspeccionar el feudo a caballo, recibir vasallos, impartir justicia y cobrar tributos.</p>
+   <p>Se divertían con <b>banquetes</b> amenizados por juglares y trovadores (comían con las manos: los cubiertos no se generalizaron hasta el siglo XVI) y con la <b>caza</b>, también la <b>cetrería</b> (cazar con halcón).</p>
+   <p><b>Ser caballero:</b> a los 6 años el niño iba al castillo de otro noble como <b>paje</b>, luego era <b>escudero</b> y hacia los <b>18 años</b> era investido caballero. Debía ser leal a su señor, cumplir su palabra y defender a los débiles. El <b>amor cortés</b> era tratar a la dama amada como un vasallo a su señor.</p>
+   <div class="key"><b>Las damas</b> perpetuaban el linaje, educaban a los hijos y aportaban una <b>dote</b>. Si el señor faltaba, gobernaban el castillo. Muchas sabían leer, escribir y tocar instrumentos.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 300" role="img" aria-label="Armamento del caballero: yelmo, escudo con blasón, lanza, cota de malla">
+    <rect width="400" height="300" rx="8" fill="#f6efe0"/>
+    <g transform="translate(70 40)"><path d="M0 0 H110 V90 Q110 160 55 190 Q0 160 0 90Z" fill="#1d3a8f" stroke="#d9a521" stroke-width="6"/><path d="M55 0 V190" stroke="#d9a521" stroke-width="12"/><path d="M0 70 H110" stroke="#d9a521" stroke-width="12"/><circle cx="27" cy="35" r="12" fill="#c3311c"/><circle cx="83" cy="125" r="12" fill="#c3311c"/></g>
+    <g transform="translate(250 40)"><path d="M0 40 Q0 0 45 0 Q90 0 90 40 V90 H0Z" fill="#9aa3ad" stroke="#5c646d" stroke-width="3"/><rect x="10" y="44" width="70" height="7" fill="#2a2f36"/><g fill="#2a2f36"><circle cx="30" cy="70" r="3"/><circle cx="45" cy="70" r="3"/><circle cx="60" cy="70" r="3"/></g><path d="M45 0 Q60 -30 90 -20" stroke="#c3311c" stroke-width="6" fill="none"/></g>
+    <line x1="215" y1="270" x2="385" y2="150" stroke="#7a4a24" stroke-width="7"/><path d="M380 145 L396 140 L388 156Z" fill="#5c646d"/>
+    <text x="125" y="252" text-anchor="middle" font-size="13" fill="#1b1505">Escudo con blasón</text>
+    <text x="295" y="152" text-anchor="middle" font-size="13" fill="#1b1505">Yelmo</text>
+    <text x="320" y="245" font-size="13" fill="#1b1505">Lanza</text>
+   </svg>
+   <figcaption>Con cota de malla y yelmo no se reconocía a nadie: cada caballero llevaba colores y dibujos propios en su escudo. Ofensivas: lanza y espada. Defensivas: escudo, yelmo, cota de malla.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="castillo">
+  <div>
+   <p class="q">¿Era el castillo un espacio para la defensa?</p>
+   <h3>El castillo, residencia y refugio</h3>
+   <p>El castillo era el <b>centro del feudo</b>: vivienda del señor y su familia y <b>refugio</b> de campesinos, artesanos y clérigos en caso de peligro. Se construía en un <b>lugar elevado</b>.</p>
+   <ul>
+    <li><b>Defensas exteriores:</b> <b>foso</b> de agua, <b>puente levadizo</b>, <b>rastrillo</b> (reja que baja y cierra la puerta), <b>barbacana</b> (protege la entrada), altas <b>murallas</b> con <b>torres</b>, <b>almenas</b>, <b>saeteras</b> (aberturas para disparar flechas) y el <b>adarve</b> (camino sobre la muralla).</li>
+    <li><b>Torre del homenaje:</b> la más alta y fuerte. Allí vivía el señor; tenía salones, capilla y cocinas, y era el último punto de resistencia.</li>
+    <li><b>Patio de armas:</b> el patio principal, para torneos y fiestas. Alrededor: establos, herrería, horno, talleres, <b>pozo</b>, capilla.</li>
+   </ul>
+   <div class="key">Debía ser <b>autosuficiente</b> para resistir un asedio: pozos, talleres y almacenes de comida. Por dentro era oscuro y frío; solo las chimeneas daban calor.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 320" role="img" aria-label="Partes del castillo rotuladas">
+    <rect width="400" height="320" rx="8" fill="#bcd6f5"/>
+    <rect y="250" width="400" height="70" fill="#6aa84f"/>
+    <rect x="20" y="258" width="360" height="22" fill="#3f7fd6"/>
+    <rect x="40" y="130" width="320" height="128" fill="#b9b2a6"/><rect x="40" y="130" width="320" height="8" fill="#d2ccc0"/>
+    <g fill="#b9b2a6"><rect x="40" y="118" width="14" height="14"/><rect x="70" y="118" width="14" height="14"/><rect x="100" y="118" width="14" height="14"/><rect x="286" y="118" width="14" height="14"/><rect x="316" y="118" width="14" height="14"/><rect x="346" y="118" width="14" height="14"/></g>
+    <rect x="20" y="100" width="44" height="158" fill="#a59d90"/><rect x="336" y="100" width="44" height="158" fill="#a59d90"/>
+    <g fill="#a59d90"><rect x="20" y="88" width="10" height="14"/><rect x="37" y="88" width="10" height="14"/><rect x="54" y="88" width="10" height="14"/><rect x="336" y="88" width="10" height="14"/><rect x="353" y="88" width="10" height="14"/><rect x="370" y="88" width="10" height="14"/></g>
+    <rect x="40" y="160" width="4" height="18" fill="#2a2f36"/><rect x="356" y="160" width="4" height="18" fill="#2a2f36"/>
+    <rect x="160" y="40" width="80" height="218" fill="#968e82"/><g fill="#968e82"><rect x="160" y="28" width="14" height="14"/><rect x="193" y="28" width="14" height="14"/><rect x="226" y="28" width="14" height="14"/></g>
+    <rect x="186" y="70" width="10" height="20" fill="#2a2f36"/><rect x="204" y="70" width="10" height="20" fill="#2a2f36"/>
+    <path d="M178 258 V212 Q200 190 222 212 V258Z" fill="#3b3326"/>
+    <g stroke="#2a2f36" stroke-width="2"><line x1="184" y1="210" x2="184" y2="236"/><line x1="194" y1="203" x2="194" y2="236"/><line x1="206" y1="203" x2="206" y2="236"/><line x1="216" y1="210" x2="216" y2="236"/><line x1="180" y1="222" x2="220" y2="222"/><line x1="180" y1="234" x2="220" y2="234"/></g>
+    <path d="M178 258 L172 282 H228 L222 258Z" fill="#8b6b4a"/>
+    <g font-size="12" fill="#1b1505"><text x="200" y="20" text-anchor="middle">Torre del homenaje</text>
+    <text x="110" y="112" text-anchor="middle">Almenas</text><text x="320" y="150" text-anchor="end">Adarve</text>
+    <text x="42" y="80" text-anchor="middle">Torre</text><text x="70" y="200">Muralla</text>
+    <text x="300" y="300" fill="#0f2a5a">Foso</text><text x="200" y="306" text-anchor="middle">Puente levadizo</text>
+    <text x="236" y="228">Rastrillo</text><text x="368" y="196" text-anchor="end">Saetera →</text></g>
+   </svg>
+   <figcaption>Corte frontal de un castillo feudal.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="campesinos">
+  <div>
+   <p class="q">¿Cómo vivían los campesinos?</p>
+   <h3>Trabajo de sol a sol</h3>
+   <p>Los campesinos trabajaban toda la familia, al ritmo de las <b>cuatro estaciones</b>. Los hombres hacían lo más duro (arar, segar, podar); las mujeres ayudaban en la siega y la vendimia, cuidaban el huerto y las aves. Las herramientas eran <b>rudimentarias</b> y las cosechas, pequeñas.</p>
+   <p>Para no agotar la tierra usaban la <b>rotación de cultivos</b>: primero <b>bienal</b> («de año y vez») y luego <b>trienal</b>. Una parte se dejaba descansar: el <b>barbecho</b>. Cultivaban sobre todo <b>cereales</b> (pan), legumbres, viñedos y olivos.</p>
+   <p>Practicaban una <b>agricultura de subsistencia</b> (para <b>autoconsumo</b>): fabricaban casi todo ellos mismos y solo compraban sal o hierro. Comían pan negro, gachas, potajes, legumbres, queso y huevos; carne muy pocas veces.</p>
+   <div class="key">Sequías, heladas, <b>hambrunas</b>, mala alimentación y falta de higiene causaban una <b>mortalidad muy elevada</b>. La gente lo atribuía a los pecados de la humanidad. Las casas eran de <b>madera y barro</b>, con techo de paja, y compartían espacio con el establo.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Calendario agrícola circular con las tareas de cada mes"></svg>
+   <figcaption>El calendario agrícola: de la preparación del terreno en invierno a la matanza del cerdo en noviembre.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="iglesia">
+  <div>
+   <p class="q">¿Qué lugar ocupaba la Iglesia en la sociedad feudal?</p>
+   <h3>La Iglesia regulaba la vida</h3>
+   <p>La iglesia era el edificio más importante de la aldea: sus <b>campanas</b> marcaban el día, avisaban del peligro y convocaban a los vecinos. Organizaba los <b>sacramentos</b> (bautizo, matrimonio, funeral) y las <b>fiestas</b>. Se recomendaban las <b>peregrinaciones</b> a Roma, Jerusalén y Santiago de Compostela. La <b>paz de Dios</b> castigaba a quien atacaba a los débiles y la <b>tregua de Dios</b> prohibía guerrear de jueves a domingo.</p>
+   <div class="two">
+    <div class="mini"><h4>Clero secular</h4>Vive entre los fieles: <b>papa</b> (en Roma), cardenales, arzobispos, obispos, sacerdotes y párrocos.</div>
+    <div class="mini"><h4>Clero regular</h4>Sigue una regla: <b>monjes y monjas</b> que rezan y trabajan en <b>monasterios</b> (campo) o <b>conventos</b> (ciudad). Los dirige un abad o abadesa.</div>
+   </div>
+   <p style="margin-top:12px">El <b>alto clero</b> (cardenales, obispos, abades) vivía como los nobles; el <b>bajo clero</b> (monjes, curas rurales), como los campesinos. La Iglesia era muy rica: cobraba el <b>diezmo</b> (la <b>décima parte de la cosecha</b>), recibía donaciones y tenía señoríos. También cuidaba a pobres y enfermos (hospitales) y enseñaba en escuelas de monasterios.</p>
+   <div class="key"><b>Las cruzadas</b>: expediciones militares llamadas por el papa para conquistar <b>Jerusalén</b> y los santos lugares, en poder musulmán. A cambio se prometía la salvación eterna. La 1.ª fue en 1095-1099. Los cruzados fueron expulsados en el siglo XIII. Jerusalén está hoy en <b>Israel</b>.</div>
+  </div>
+  <figure class="fig" style="margin:0">
+   <svg viewBox="0 0 400 300" role="img" aria-label="Línea del tiempo de las cuatro primeras cruzadas y rentas de la Iglesia">
+    <text x="200" y="26" text-anchor="middle" font-size="15" fill="#1d3a8f">Las cruzadas</text>
+    <line x1="30" y1="80" x2="370" y2="80" stroke="#4a5578" stroke-width="3"/>
+    <g font-size="12" text-anchor="middle">
+     <circle cx="50" cy="80" r="9" fill="#2a2f36"/><text x="50" y="58" fill="#1b1505">1.ª</text><text x="50" y="108" fill="#4a5578">1095-99</text>
+     <circle cx="150" cy="80" r="9" fill="#1f7a3d"/><text x="150" y="58" fill="#1b1505">2.ª</text><text x="150" y="108" fill="#4a5578">1146-49</text>
+     <circle cx="250" cy="80" r="9" fill="#c3311c"/><text x="250" y="58" fill="#1b1505">3.ª</text><text x="250" y="108" fill="#4a5578">1187-97</text>
+     <circle cx="350" cy="80" r="9" fill="#8b6b4a"/><text x="350" y="58" fill="#1b1505">4.ª</text><text x="350" y="108" fill="#4a5578">1204</text>
+    </g>
+    <text x="200" y="150" text-anchor="middle" font-size="15" fill="#1d3a8f">¿De dónde sacaba dinero la Iglesia?</text>
+    <g font-size="12" text-anchor="middle">
+     <rect x="20" y="166" width="112" height="44" rx="8" fill="#1f7a3d"/><text x="76" y="186" fill="#fff">Diezmo</text><text x="76" y="201" fill="#dff5e6">1/10 de la cosecha</text>
+     <rect x="144" y="166" width="112" height="44" rx="8" fill="#c3311c"/><text x="200" y="186" fill="#fff">Donaciones</text><text x="200" y="201" fill="#ffe2dc">dinero o tierras</text>
+     <rect x="268" y="166" width="112" height="44" rx="8" fill="#6b3fa0"/><text x="324" y="186" fill="#fff">Derechos</text><text x="324" y="201" fill="#efe4ff">señoriales</text>
+     <rect x="82" y="222" width="112" height="44" rx="8" fill="#1d3a8f"/><text x="138" y="242" fill="#fff">Alquileres</text><text x="138" y="257" fill="#dbe4ff">de casas</text>
+     <rect x="206" y="222" width="112" height="44" rx="8" fill="#d9a521"/><text x="262" y="242" fill="#1b1505">Venta de</text><text x="262" y="257" fill="#1b1505">productos</text>
+    </g>
+   </svg>
+   <figcaption>Destino de las cruzadas: Jerusalén. Partían de Francia, Inglaterra, el Sacro Imperio e Italia.</figcaption>
+  </figure>
+ </article>
+
+ <article class="topic" id="bestiarios" style="display:block">
+  <p class="q">Situación de aprendizaje: ¿qué relación hay entre Harry Potter y los bestiarios medievales?</p>
+  <h3>Criaturas que vienen de la Edad Media</h3>
+  <p>Los <b>bestiarios</b> eran libros medievales, a menudo ilustrados, que describían animales reales e imaginarios y sacaban de cada uno una <b>lección moral o religiosa</b>. Muchas novelas de fantasía actuales, como la saga de Harry Potter, toman criaturas de esos libros:</p>
+  <div class="bestiary">
+   <div><strong>Basilisco</strong>Rey de las serpientes; en los bestiarios mataba con la mirada. En Harry Potter vive en la Cámara de los Secretos.</div>
+   <div><strong>Fénix</strong>Ave que renace de sus cenizas, símbolo de la resurrección. Es Fawkes, el fénix de Dumbledore.</div>
+   <div><strong>Grifo</strong>Mitad águila, mitad león. Da nombre a Gryffindor y es pariente del hipogrifo Buckbeak.</div>
+   <div><strong>Unicornio</strong>Caballo blanco con un cuerno; símbolo de pureza. Aparece en el Bosque Prohibido.</div>
+   <div><strong>Dragón</strong>Símbolo del mal que vence el caballero (como san Jorge). Aparece en el Torneo de los Tres Magos.</div>
+   <div><strong>Centauro</strong>Mitad hombre, mitad caballo, heredado de la mitología griega.</div>
+  </div>
+ </article>
+</div></section>
+
+<section class="band alt-band" id="tarjetas"><div class="wrap fc-wrap">
+ <div>
+  <button class="flip" id="card" aria-live="polite" aria-label="Tarjeta: pulsa para girar">
+   <div class="inner"><div class="face front"><strong id="fT"></strong><small>Pulsa o toca para ver la definición</small></div><div class="face back"><em id="fC"></em><span id="fD"></span></div></div>
+  </button>
+  <div class="ctrl">
+   <button class="btn" id="prev">← Anterior</button>
+   <button class="btn red" id="again">Repasar otra vez</button>
+   <button class="btn grn" id="know">¡Me la sé!</button>
+   <button class="btn" id="next">Siguiente →</button>
+  </div>
+ </div>
+ <div>
+  <h2>2 · Tarjetas para memorizar</h2>
+  <p>Lee la palabra, intenta decir su definición en voz alta y gira la tarjeta. Marca <strong>¡Me la sé!</strong> para apartarla o <strong>Repasar otra vez</strong> para que vuelva a salir.</p>
+  <div><strong id="fcCount"></strong></div>
+  <div class="meter"><i id="fcBar"></i></div>
+  <div class="chips" id="cats" aria-label="Filtrar por tema"></div>
+  <div class="ctrl" style="justify-content:flex-start"><button class="btn" id="shuffle">Barajar</button><button class="btn" id="reset">Empezar de cero</button></div>
+ </div>
+</div></section>
+
+<section class="band" id="test"><div class="wrap">
+ <h2 style="text-align:center">3 · Test final</h2>
+ <p style="text-align:center;color:var(--soft);margin-top:0">20 preguntas al azar. Cada vez que empiezas salen otras.</p>
+ <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
+</main>
+
+<footer>Material de repaso elaborado a partir de los contenidos del tema 3 «Guerrear, orar o cultivar la tierra» (2º ESO). Dibujos hechos para esta web.</footer>
+
+<script>
+{
+/* ---------- calendario agrícola ---------- */
+const months=[["Ene","Preparar el terreno","#a0522d"],["Feb","Preparar el terreno","#a0522d"],["Mar","Podar la viña","#a0522d"],["Abr","Esquilar ovejas","#2f80c9"],["May","Esquilar · caza","#2f80c9"],["Jun","Segar el heno","#d9a521"],["Jul","Cosechar el trigo","#d9a521"],["Ago","Trillar el trigo","#d9a521"],["Sep","Vendimia","#5fa83a"],["Oct","Siembra","#e08a2e"],["Nov","Matanza del cerdo","#c8495a"],["Dic","Recoger bellotas","#c8495a"]];
+const wheel=document.getElementById('wheel'),cx=200,cy=200,R=188,r=88;
+const pt=(a,rad)=>[cx+rad*Math.sin(a),cy-rad*Math.cos(a)];
+wheel.innerHTML=months.map((m,i)=>{const a0=i*Math.PI/6,a1=(i+1)*Math.PI/6,am=(a0+a1)/2;
+ const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r),[mx,my]=pt(am,R-18);const [tx,t0]=pt(am,R-62),ux=tx,ty=t0-6,uy=t0+6;
+ const words=m[1].split(' '),half=Math.ceil(words.length/2);
+ return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${m[2]}" stroke="#fff" stroke-width="2"/>
+ <text x="${mx}" y="${my+5}" text-anchor="middle" font-size="14" fill="#fff">${m[0]}</text>
+ <text x="${tx}" y="${ty+4}" text-anchor="middle" font-size="9.5" fill="#fff">${words.slice(0,half).join(' ')}</text>
+ <text x="${ux}" y="${uy+4}" text-anchor="middle" font-size="9.5" fill="#fff">${words.slice(half).join(' ')}</text>`}).join('')+
+ `<circle cx="200" cy="200" r="${r-4}" fill="#fff"/><text x="200" y="192" text-anchor="middle" font-size="16" fill="#1d3a8f">Calendario</text><text x="200" y="212" text-anchor="middle" font-size="16" fill="#1d3a8f">agrícola</text>`;
+
+/* ---------- flashcards ---------- */
+const CARDS=[
+["Origen","Feudalismo","Forma de organizar la sociedad, la economía y el gobierno basada en relaciones de dependencia (vasallaje y servidumbre). Se extendió por Europa desde el siglo X."],
+["Origen","Normandos","Vikingos procedentes de Escandinavia que saqueaban por el norte y se instalaron en Irlanda, Inglaterra, Francia e Italia."],
+["Origen","Magiares","Pueblo invasor que llegó por el este y se estableció en Hungría."],
+["Origen","Imperio carolingio","Imperio de Carlomagno. Su división en varios reinos (siglos IX-X) debilitó a los reyes."],
+["Vasallaje","Vasallaje","Pacto de fidelidad entre dos nobles: el señor da protección y un feudo; el vasallo da fidelidad, consejo y ayuda militar."],
+["Vasallaje","Homenaje","Parte de la ceremonia en la que el vasallo, de rodillas y con sus manos entre las del señor, le jura fidelidad."],
+["Vasallaje","Investidura","Parte de la ceremonia en la que el señor entrega el feudo al vasallo."],
+["Vasallaje","Feudo","Tierras que un señor entrega a su vasallo para que las gobierne y explote. No se podían vender, pero sí heredar."],
+["Vasallaje","Siervo","Campesino que, a cambio de protección y tierra, perdía su libertad y quedaba sometido a un señor feudal."],
+["Estamentos","Estamento","Grupo social cerrado al que se pertenece por nacimiento y para toda la vida (nobleza, clero, no privilegiados)."],
+["Estamentos","Privilegiados","Nobleza y clero: poseían casi todas las tierras, no trabajaban y no pagaban impuestos."],
+["Estamentos","No privilegiados","Campesinos y artesanos: trabajaban, mantenían a los demás y pagaban impuestos."],
+["Estamentos","Primus inter pares","«El primero entre iguales»: así se consideraba al rey respecto a los nobles."],
+["Estamentos","Curia","Consejo Real: grupo de notables que aconsejaba al rey."],
+["Estamentos","Mesnadas","Hombres armados que los vasallos llevaban a la guerra cuando el rey los convocaba."],
+["Feudo","Reserva señorial","Las mejores tierras del feudo, explotadas directamente por el señor. Allí estaba el castillo."],
+["Feudo","Mansos","Parcelas que el señor cedía a campesinos a cambio de rentas."],
+["Feudo","Alodio","Tierra propiedad de un campesino libre, no sujeta a ningún señor."],
+["Feudo","Prestaciones personales","Días de trabajo gratis que el siervo debía hacer en el castillo y la reserva del señor."],
+["Feudo","Primicias","Los primeros frutos de la cosecha, que se ofrecían al señor."],
+["Feudo","Monopolios señoriales","Pagos al señor por usar el horno, el molino, la herrería o la prensa."],
+["Feudo","Señorío jurisdiccional","Derecho del señor a juzgar, poner multas y dictar normas en su feudo."],
+["Nobles","Torneo","Combate de entrenamiento entre caballeros, celebrado como fiesta."],
+["Nobles","Cetrería","Caza con aves de rapiña entrenadas, como el halcón."],
+["Nobles","Amor cortés","Forma idealizada de amor en la que el caballero trata a su dama como un vasallo a su señor."],
+["Nobles","Paje y escudero","Etapas para ser caballero: paje desde los 6 años, después escudero y, hacia los 18, caballero."],
+["Castillo","Torre del homenaje","La torre más alta y fuerte del castillo, donde vivía el señor y su familia."],
+["Castillo","Rastrillo","Reja pesada que bajaba para cerrar la puerta del castillo."],
+["Castillo","Adarve","Camino de ronda en lo alto de la muralla."],
+["Castillo","Saetera","Abertura estrecha en el muro para disparar flechas."],
+["Castillo","Patio de armas","Patio principal del castillo, donde se hacían torneos y fiestas."],
+["Campesinos","Barbecho","Dejar descansar una parte de la tierra sin cultivar para que recupere fuerza."],
+["Campesinos","Rotación bienal","Sistema «de año y vez»: una parte se cultiva y otra queda en barbecho, alternando cada año."],
+["Campesinos","Agricultura de subsistencia","Se produce solo para el autoconsumo de la familia, sin apenas excedentes para vender."],
+["Iglesia","Diezmo","Impuesto de la décima parte de la cosecha que se pagaba a la Iglesia."],
+["Iglesia","Clero secular","Clérigos que viven entre los fieles: papa, cardenales, obispos, sacerdotes, párrocos."],
+["Iglesia","Clero regular","Monjes y monjas que viven según una regla en monasterios o conventos."],
+["Iglesia","Tregua de Dios","Norma de la Iglesia que prohibía guerrear de jueves a domingo."],
+["Iglesia","Cruzadas","Expediciones militares convocadas por el papa para conquistar Jerusalén (desde 1095)."]];
+const cats=["Todas",...new Set(CARDS.map(c=>c[0]))];
+let store={};try{store=JSON.parse(localStorage.getItem('feud-known')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('feud-known',JSON.stringify(store))}catch(e){}};
+let cat="Todas",deck=[],pos=0;
+const $=id=>document.getElementById(id),card=$('card');
+function build(keep){deck=CARDS.map((c,i)=>i).filter(i=>(cat==="Todas"||CARDS[i][0]===cat)&&!store[i]);if(!keep)pos=0;if(pos>=deck.length)pos=0;show()}
+function show(){card.classList.remove('on');
+ const tot=CARDS.filter(c=>cat==="Todas"||c[0]===cat).length,known=tot-deck.length;
+ $('fcCount').textContent=`Te sabes ${known} de ${tot} tarjetas`;$('fcBar').style.width=(tot?known/tot*100:0)+'%';
+ if(!deck.length){$('fT').textContent='¡Enhorabuena!';$('fC').textContent='';$('fD').textContent='Te sabes todas las tarjetas de este tema. Pulsa «Empezar de cero» para repasarlas otra vez.';return}
+ const c=CARDS[deck[pos]];$('fT').textContent=c[1];$('fC').textContent=c[0]+' · '+c[1];$('fD').textContent=c[2]}
+$('cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);build()});
+card.addEventListener('click',()=>{if(deck.length)card.classList.toggle('on')});
+$('next').onclick=()=>{if(deck.length){pos=(pos+1)%deck.length;show()}};
+$('prev').onclick=()=>{if(deck.length){pos=(pos-1+deck.length)%deck.length;show()}};
+$('know').onclick=()=>{if(!deck.length)return;store[deck[pos]]=1;save();build(true)};
+$('again').onclick=()=>{if(!deck.length)return;const i=deck.splice(pos,1)[0];deck.push(i);if(pos>=deck.length)pos=0;show()};
+$('shuffle').onclick=()=>{deck.sort(()=>Math.random()-.5);pos=0;show()};
+$('reset').onclick=()=>{CARDS.forEach((c,i)=>{if(cat==="Todas"||c[0]===cat)delete store[i]});save();build()};
+document.addEventListener('keydown',e=>{const r=$('tarjetas').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0||e.target.closest('.quiz'))return;
+ if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();});
+build();
+
+/* ---------- test ---------- */
+const QS=[
+["¿Qué pueblos invadieron Europa en los siglos IX y X?",["Normandos, musulmanes y magiares","Romanos, griegos y fenicios","Visigodos, francos y suevos","Turcos, mongoles y persas"],"Son las «segundas invasiones»: normandos por el norte, musulmanes por el sur y magiares por el este."],
+["¿De dónde procedían los normandos o vikingos?",["De Escandinavia","De Hungría","Del norte de África","De Bizancio"],"Venían del norte, de Escandinavia, y se instalaron en Irlanda, Inglaterra, Francia e Italia."],
+["¿Dónde se establecieron finalmente los magiares?",["En Hungría","En Inglaterra","En la Península Ibérica","En Italia"],"Los magiares entraron por el este y acabaron asentándose en Hungría."],
+["¿Por qué los reyes cedieron poder a los nobles?",["No tenían dinero ni ejército para defender su territorio","Querían retirarse a un monasterio","El papa se lo prohibió","Los nobles eran más numerosos que los campesinos"],"Sin impuestos ni ejército propio, los reyes delegaron la defensa en los nobles a cambio de fidelidad."],
+["¿Qué era el feudo?",["Las tierras que el señor entregaba a su vasallo","Un impuesto para la Iglesia","El patio principal del castillo","Un tipo de arma de los caballeros"],"El feudo era el territorio que el señor daba al vasallo en la investidura."],
+["¿Cuáles eran las dos partes de la ceremonia de vasallaje?",["Homenaje e investidura","Bautizo y matrimonio","Torneo y banquete","Siembra y cosecha"],"En el homenaje el vasallo juraba fidelidad; en la investidura recibía el feudo."],
+["En el homenaje, ¿qué prometía el vasallo a su señor?",["Fidelidad, consejo y ayuda militar","Pagarle el diezmo","Trabajar en su reserva tres días","Casarse con su hija"],"Fidelidad, consejo en el gobierno y ayuda militar."],
+["¿Cuál es la principal diferencia entre un vasallo y un siervo?",["El vasallo era un noble libre; el siervo, un campesino sin libertad","No había ninguna diferencia","El siervo era más rico que el vasallo","El vasallo pertenecía al clero"],"El vasallaje unía a nobles libres; la servidumbre sometía a campesinos que perdían su libertad."],
+["¿Qué es un estamento?",["Un grupo social cerrado al que se pertenece por nacimiento","Un tipo de castillo","Una clase social a la que se accede con dinero","Un reino del Imperio carolingio"],"Se nacía en un estamento y era casi imposible cambiar de grupo."],
+["¿Qué estamentos formaban el grupo de los privilegiados?",["Nobleza y clero","Campesinos y artesanos","Clero y artesanos","Solo el rey"],"Nobleza (guerreaba) y clero (oraba) eran los privilegiados."],
+["¿Cuál de estos era un privilegio de nobles y clérigos?",["No pagar impuestos","Trabajar la tierra","Pagar el diezmo","Hacer prestaciones personales"],"Estaban exentos de impuestos y vivían de las rentas de sus tierras."],
+["¿Qué significa que el rey era «primus inter pares»?",["Que era el primero entre iguales","Que era el último de los nobles","Que era elegido por el pueblo","Que no tenía ningún poder"],"El rey era el primero entre los nobles, a los que se consideraba sus iguales."],
+["¿Qué era la Curia?",["El Consejo Real que aconsejaba al rey","El ejército de un vasallo","La casa de un campesino","Una cruzada"],"La Curia o Consejo Real era un grupo de notables que asesoraba al monarca."],
+["¿Qué simbolizaba el cetro del rey?",["El origen divino del poder real","La fuerza militar","El servicio a la Iglesia","La riqueza del reino"],"El cetro: origen divino. La espada: fuerza militar. La corona: autoridad suprema."],
+["La reserva señorial era…",["La parte del feudo que el señor explotaba directamente","El bosque comunal de los campesinos","Una despensa del castillo","El dinero guardado por el rey"],"Las mejores tierras, trabajadas para el señor; allí solía estar el castillo."],
+["¿Qué eran los mansos?",["Parcelas cedidas a campesinos a cambio de rentas","Animales de tiro","Caballeros sin feudo","Los monjes de un monasterio"],"El señor entregaba los mansos a siervos o campesinos libres para que los cultivasen."],
+["Un alodio era…",["Una tierra propiedad de un campesino libre","Un impuesto del señor","Una parte de la armadura","Un tipo de iglesia"],"Los campesinos libres eran dueños de su tierra (alodio) y no dependían de un señor."],
+["¿Qué eran las prestaciones personales?",["Días de trabajo gratis en las tierras del señor","Regalos que el rey hacía a los nobles","Clases en la escuela del monasterio","Préstamos de dinero"],"El siervo debía trabajar unos días al año en el castillo y en la reserva."],
+["¿Por qué los campesinos pagaban al señor por usar el molino o el horno?",["Porque eran monopolios del señor","Porque eran de la Iglesia","Porque los había construido el rey","No pagaban nada"],"Eran monopolios señoriales: solo se podían usar los del señor, pagando."],
+["¿Qué podía hacer un siervo?",["Cultivar su parcela y vivir en la aldea","Abandonar el feudo cuando quisiera","Casarse sin permiso","Vender el feudo"],"El siervo no tenía libertad personal: necesitaba permiso del señor para irse, casarse o dejar herencia."],
+["¿Qué es la cetrería?",["Cazar con aves de rapiña, como el halcón","Fabricar cetros para el rey","Un tipo de torneo","Cultivar cereales"],"Era una de las distracciones favoritas de los nobles."],
+["¿A qué edad, aproximadamente, se investía caballero a un joven noble?",["A los 18 años","A los 6 años","A los 30 años","Al nacer"],"Empezaba como paje a los 6 años, seguía como escudero y a los 18 era investido."],
+["¿Qué era el amor cortés?",["Amor idealizado: el caballero trataba a su dama como un vasallo a su señor","Una boda acordada por el rey","Un impuesto del señor","Una fiesta de campesinos"],"Lo cantaban los trovadores en sus poesías."],
+["¿Por qué cada caballero llevaba un escudo con colores y dibujos propios?",["Porque con yelmo y cota de malla nadie podía reconocerlo","Para asustar a los caballos","Porque lo exigía la Iglesia","Para que pesara menos"],"El blasón del escudo servía para identificar a cada caballero en combate."],
+["¿Qué era la torre del homenaje?",["La torre más alta y fuerte, donde vivía el señor","El lugar donde se hacía la ceremonia de vasallaje","La iglesia de la aldea","Una torre de vigilancia del puente"],"Era la residencia del señor y el último núcleo de resistencia."],
+["¿Para qué servía el rastrillo del castillo?",["Para cerrar la puerta con una reja pesada","Para recoger la cosecha","Para subir a las torres","Para disparar flechas"],"El rastrillo era una reja que bajaba para bloquear la entrada."],
+["El camino que recorre la parte alta de la muralla se llama…",["Adarve","Foso","Saetera","Barbacana"],"El adarve permitía a los defensores moverse por lo alto de la muralla."],
+["¿Por qué el castillo debía ser autosuficiente?",["Para resistir un asedio durante días o semanas","Para no pagar impuestos al rey","Porque estaba prohibido el comercio","Para alojar a los cruzados"],"Tenía pozos, talleres y almacenes de comida."],
+["¿En qué consistía el barbecho?",["Dejar descansar una parte de la tierra sin cultivar","Regar los campos con el río","Plantar solo olivos","Quemar los bosques"],"Así la tierra recuperaba su fertilidad."],
+["La rotación bienal también se llamaba…",["De año y vez","Trienal","De sol a sol","Diezmo"],"Un año se cultiva una parte y la otra descansa; al año siguiente, al revés."],
+["¿Qué significa que la agricultura era de subsistencia?",["Se producía para el autoconsumo de la familia","Se vendía todo en grandes mercados","La hacían máquinas","Solo se cultivaban flores"],"Apenas sobraba nada para vender; una mala cosecha traía el hambre."],
+["¿Por qué la mortalidad era tan alta entre los campesinos?",["Por hambrunas, mala alimentación y falta de higiene","Porque iban todos a las cruzadas","Porque vivían en castillos fríos","Porque no tenían iglesia"],"Una sequía o helada podía arruinar la cosecha y provocar el hambre."],
+["¿Qué era el diezmo?",["La décima parte de la cosecha que se pagaba a la Iglesia","Diez días de trabajo para el rey","Una moneda medieval","Un tipo de monje"],"Era una de las principales rentas de la Iglesia."],
+["Los monjes y monjas que viven en monasterios forman el…",["Clero regular","Clero secular","Bajo clero urbano","Consejo Real"],"Siguen una regla (en latín, «regula»). El clero secular vive entre los fieles."],
+["¿Qué proponía la «tregua de Dios»?",["Suspender la guerra de jueves a domingo","Perdonar el diezmo","Prohibir los torneos","Hacer una cruzada cada año"],"La Iglesia intentaba así reducir la violencia."],
+["¿Cuál era el objetivo de las cruzadas?",["Conquistar Jerusalén y los santos lugares","Defender Hungría de los magiares","Descubrir América","Conquistar Escandinavia"],"Las convocaba el papa; la primera fue en 1095-1099."],
+["¿Quién convocaba las cruzadas?",["El papa","El emperador de Bizancio","Los campesinos","Los magiares"],"Los cruzados recibían a cambio la promesa de la salvación eterna."]];
+const L="ABCD",quiz=$('quiz');let set=[],qi=0,pts=0,wrong=[];
+let best=0;try{best=+localStorage.getItem('feud-best')||0}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startScreen(){quiz.innerHTML=`<h3>¿Preparado para el test?</h3><p>Responderás <strong>20 preguntas</strong> de tipo test sobre todo el tema. Después de cada respuesta verás si has acertado y por qué.</p>${best?`<p>Tu mejor nota hasta ahora: <strong>${best} / 10</strong></p>`:''}<button class="btn fill" id="go">Empezar el test</button>`;$('go').onclick=start}
+function start(){set=shuf(QS).slice(0,20).map(q=>({q:q[0],ok:q[1][0],opts:shuf(q[1]),ex:q[2]}));qi=0;pts=0;wrong=[];ask()}
+function ask(){const q=set[qi];
+ quiz.innerHTML=`<div class="qhead"><span>Pregunta ${qi+1} de ${set.length}</span><span>Aciertos: ${pts}</span></div><div class="meter"><i style="width:${qi/set.length*100}%"></i></div>
+ <div class="qtext">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>`<button data-i="${i}"><span>${L[i]}</span>${esc(o)}</button>`).join('')}</div>
+ <div class="fb" id="fb"></div><div class="ctrl" style="justify-content:flex-end"><button class="btn fill" id="nx" hidden>${qi+1<set.length?'Siguiente pregunta →':'Ver mi nota'}</button></div>`;
+ quiz.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  const pick=q.opts[+b.dataset.i],good=pick===q.ok;
+  for(const x of quiz.querySelectorAll('.opts button')){x.disabled=true;if(q.opts[+x.dataset.i]===q.ok)x.classList.add('ok')}
+  if(good)pts++;else{b.classList.add('ko');wrong.push(q)}
+  const fb=$('fb');fb.className='fb show '+(good?'good':'bad');fb.innerHTML=`<strong>${good?'¡Correcto!':'No es correcto.'}</strong> ${esc(q.ex)}`;
+  const nx=$('nx');nx.hidden=false;nx.focus()});
+ $('nx').onclick=()=>{qi++;qi<set.length?ask():end()};
+ if(qi>0)quiz.scrollIntoView({block:'nearest'})}
+function end(){const nota=Math.round(pts/set.length*100)/10;if(nota>best){best=nota;try{localStorage.setItem('feud-best',best)}catch(e){}}
+ const msg=nota>=9?'¡Excelente! Eres todo un caballero (o dama) del saber.':nota>=7?'¡Muy bien! Repasa los fallos y estarás listo.':nota>=5?'Aprobado. Vuelve a las tarjetas para afianzar lo que falla.':'Te queda trabajo: relee los resúmenes y practica con las tarjetas.';
+ quiz.innerHTML=`<p style="margin:0;font-weight:800;color:var(--soft)">Tu nota</p><div class="score">${nota.toLocaleString('es-ES')} / 10</div><p><strong>${pts} aciertos de ${set.length}.</strong> ${msg}</p>
+ ${wrong.length?`<h3>Repasa estas preguntas</h3><ul class="review">${wrong.map(q=>`<li><strong>${esc(q.q)}</strong><br>Respuesta correcta: ${esc(q.ok)}</li>`).join('')}</ul>`:'<p>¡No has fallado ninguna!</p>'}
+ <div class="ctrl" style="justify-content:flex-start"><button class="btn fill" id="again2">Hacer otro test</button><a class="btn" href="#tarjetas" style="text-decoration:none;display:inline-flex;align-items:center">Ir a las tarjetas</a></div>`;
+ $('again2').onclick=start;quiz.scrollIntoView({block:'start'})}
+startScreen();
+}
+</script>
+</body>
+</html>
